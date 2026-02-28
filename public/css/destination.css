@@ -1,0 +1,502 @@
+body{
+      margin-top: 0px;
+ }
+
+ /* Main Container */
+ .dest-container {
+   display: flex;
+   flex-direction: row;
+   margin: 50px auto;
+   max-width: 1400px;
+   gap: 30px;
+   padding: 0 20px;
+ }
+
+ /* Footer - Match container width and center */
+ #footer.ftco-footer .container,
+ .ftco-footer.bg-bottom .container {
+   max-width: 1400px !important;
+   margin: 0 auto !important;
+   padding: 0 20px !important;
+ }
+
+ #footer.ftco-footer .row,
+ .ftco-footer.bg-bottom .row {
+   justify-content: center !important;
+ }
+
+ /* Related Destinations Section */
+ .ftco-section.bg-light .container {
+   max-width: 1400px;
+   margin: 0 auto;
+ }
+
+ /* Content sections - Clean styling without borders */
+ .destination-content {
+   display: none;
+   padding: 20px 0;
+   background: transparent;
+ }
+
+ .destination-content.active {
+   display: block !important;
+   opacity: 1 !important;
+   transform: none !important;
+ }
+
+ /* Remove inner borders and styling from content elements */
+ .destination-content .tour-details,
+ .destination-content .tour-info,
+ .destination-content .trip-details,
+ .destination-content .content-section,
+ .destination-content .text {
+   background: transparent;
+   border: none;
+   box-shadow: none;
+   padding: 0;
+ }
+
+ /* Quote section - WITH BORDER BOX */
+ .destination-content .quote-section {
+   background: #f9f9f9;
+   border: 2px solid #049541;
+   border-radius: 10px;
+   padding: 30px;
+   margin-top: 30px;
+   text-align: center;
+ }
+
+ .destination-content .quote-section .quote-text {
+   font-size: 1.25rem;
+   font-weight: 600;
+   color: #333;
+   display: block;
+   margin-bottom: 15px;
+ }
+
+ /* Summary section needs flex layout */
+ #mainContent.destination-content.active {
+   display: flex;
+   flex-direction: row;
+   gap: 30px;
+   background: transparent;
+ }
+
+ #mainContent.destination-content.active .text {
+   flex: 1;
+ }
+
+ #mainContent.destination-content.active .image-container {
+   flex: 1;
+ }
+
+ /* Sidebar Navigation */
+ .sidebar {
+   flex: 0 0 300px;
+   background-color: #fff;
+   border: 1px solid #049541;
+   border-radius: 10px;
+   padding: 25px 20px;
+   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+   height: fit-content;
+   position: sticky;
+   top: 20px;
+ }
+
+ .sidebar a {
+   display: block;
+   padding: 12px 20px;
+   margin-bottom: 12px;
+   text-decoration: none;
+   color: #333;
+   background-color: #f1f1f1;
+   border-radius: 8px;
+   font-size: 1.15rem;
+   font-weight: 500;
+   transition: all 0.3s ease;
+   border: 1px solid #049541;
+ }
+
+ .sidebar a i {
+   margin-right: 10px;
+   color: #049541;
+ }
+
+ .sidebar a:hover {
+   background-color: #049541;
+   color: white;
+   transform: translateX(5px);
+ }
+
+ .sidebar a.active {
+   background-color: #049541;
+   color: white;
+ }
+
+ /* Main Content Container - Remove border */
+ .content-container {
+   flex: 1;
+   background-color: transparent;
+   padding: 0;
+   min-height: 500px;
+   overflow: visible;
+ }
+
+ /* Headings - Clean styling */
+ .destination-content h5 {
+   font-weight: 500;
+   font-size: 1.25rem;
+   color: #333;
+ }
+
+ .destination-content h2, .destination-content h3 {
+   font-size: 2rem;
+   font-weight: 700;
+   margin-bottom: 20px;
+   color: #049541;
+   padding-bottom: 10px;
+   border-bottom: 2px solid #049541;
+ }
+
+ .destination-content h2 i {
+   margin-right: 10px;
+ }
+
+ /* Paragraphs - Better readability */
+ .destination-content p {
+   font-size: 1.1rem;
+   line-height: 1.8;
+   color: #444;
+   margin-bottom: 20px;
+ }
+
+ /* Lists - NO BORDERS */
+ .destination-content ul {
+   padding: 0;
+   margin: 0;
+   list-style: none;
+ }
+
+ .destination-content ul li {
+   margin-bottom: 15px;
+   padding: 10px 0;
+   border: none !important;
+   border-bottom: none !important;
+   list-style: none;
+   overflow: visible;
+ }
+
+ /* ===== TRIP LIST - CLEAN ICON STYLING ===== */
+ 
+ /* Trip list container - OVERRIDE packages.css */
+ .destination-content .trip-list {
+   overflow: visible;
+   padding: 0;
+   margin: 0;
+   list-style: none;
+   position: relative;
+ }
+
+ /* Remove the vertical line from packages.css */
+ .destination-content .trip-list::before {
+   display: none !important;
+   content: none !important;
+   background: none !important;
+ }
+
+ /* Trip list item - NO BORDERS, NO CHECKMARK */
+ .destination-content .trip-list li {
+   overflow: visible;
+   padding: 12px 0;
+   margin-bottom: 12px;
+   border: none !important;
+   border-bottom: none !important;
+   list-style: none;
+   position: relative;
+ }
+
+ /* Remove the checkmark/tick from packages.css */
+ .destination-content .trip-list li::before {
+   display: none !important;
+   content: none !important;
+   background: none !important;
+ }
+
+ /* The paragraph containing icon + title + description */
+ .destination-content .trip-list li p {
+   display: flex;
+   align-items: flex-start;
+   margin: 0;
+   padding: 0;
+   overflow: visible;
+ }
+
+ /* THE ICON - Simple and visible */
+ .destination-content .trip-list li p i:first-child {
+   display: inline-flex !important;
+   align-items: center;
+   justify-content: center;
+   min-width: 35px !important;
+   width: 35px !important;
+   height: 35px !important;
+   flex: 0 0 35px;
+   margin-right: 12px !important;
+   margin-left: 0 !important;
+   padding: 0 !important;
+   font-size: 1.2rem !important;
+   color: #049541 !important;
+   background-color: transparent !important;
+   border-radius: 0 !important;
+   text-align: center;
+   line-height: 35px !important;
+   flex-shrink: 0;
+ }
+
+ /* Strong text (title) */
+ .destination-content .trip-list li p strong {
+   display: inline;
+   color: #333;
+   font-size: 1.05rem;
+   margin-right: 5px;
+ }
+
+ /* Text after strong */
+ .destination-content .trip-list li p :not(i):not(strong) {
+   flex: 1;
+ }
+
+ /* Summary section icons */
+ .destination-content ul li span {
+   display: inline-flex !important;
+   align-items: center;
+   justify-content: center;
+   min-width: 30px;
+   margin-right: 10px !important;
+   font-size: 1.1rem !important;
+   color: #049541 !important;
+ }
+
+ /* Seasonal info icons - Best Time section */
+ .destination-content #best-time ul li {
+   display: flex;
+   align-items: flex-start;
+   gap: 12px;
+   padding: 10px 0;
+   border: none !important;
+ }
+
+ .destination-content #best-time ul li span {
+   display: inline-flex !important;
+   align-items: center;
+   justify-content: center;
+   min-width: 30px !important;
+   width: 30px !important;
+   height: 30px !important;
+   font-size: 1.1rem !important;
+   color: #049541 !important;
+   background-color: transparent !important;
+   flex-shrink: 0;
+ }
+
+ .destination-content #best-time ul li strong {
+   display: block;
+   margin-bottom: 5px;
+   color: #333;
+ }
+
+ .destination-content #best-time ul li p {
+   display: block;
+   margin-left: 0;
+ }
+
+ /* Location styling */
+ .destination-content .location {
+   color: #049541;
+   font-size: 1.1rem;
+   font-weight: 500;
+   margin-bottom: 15px;
+ }
+
+ /* Images */
+ .destination-content .image-container img {
+   width: 100%;
+   border-radius: 10px;
+ }
+
+ /* Map card */
+ .destination-content .map-card {
+   background: transparent;
+   border-radius: 8px;
+   margin: 20px 0;
+   padding: 0;
+ }
+
+ /* ===== RESPONSIVE ICON SIZES ===== */
+ @media (max-width: 768px) {
+   .destination-content .trip-list li {
+     padding: 10px 0;
+     margin-bottom: 10px;
+   }
+
+   .destination-content .trip-list li p i:first-child {
+     min-width: 30px !important;
+     width: 30px !important;
+     height: 30px !important;
+     flex: 0 0 30px;
+     font-size: 1rem !important;
+     line-height: 30px !important;
+     margin-right: 10px !important;
+   }
+
+   .destination-content .trip-list li p strong {
+     font-size: 1rem;
+   }
+
+   .destination-content #best-time ul li {
+     gap: 10px;
+     padding: 8px 0;
+   }
+
+   .destination-content #best-time ul li span {
+     min-width: 28px !important;
+     width: 28px !important;
+     height: 28px !important;
+     font-size: 1rem !important;
+   }
+ }
+
+ @media (max-width: 480px) {
+   .destination-content .trip-list li {
+     padding: 8px 0;
+     margin-bottom: 8px;
+   }
+
+   .destination-content .trip-list li p i:first-child {
+     min-width: 26px !important;
+     width: 26px !important;
+     height: 26px !important;
+     flex: 0 0 26px;
+     font-size: 0.9rem !important;
+     line-height: 26px !important;
+     margin-right: 8px !important;
+   }
+
+   .destination-content .trip-list li p strong {
+     font-size: 0.95rem;
+   }
+
+   .destination-content #best-time ul li span {
+     min-width: 24px !important;
+     width: 24px !important;
+     height: 24px !important;
+     font-size: 0.9rem !important;
+   }
+ }
+
+ /* Responsive Design */
+ @media (max-width: 992px) {
+   .dest-container {
+     flex-direction: column;
+     gap: 20px;
+   }
+
+   .sidebar {
+     flex: none;
+     width: 100%;
+     position: relative;
+     top: 0;
+   }
+
+   .content-container {
+     width: 100%;
+   }
+
+   #mainContent.destination-content.active {
+     flex-direction: column;
+   }
+
+   .destination-content h2 {
+     font-size: 1.75rem;
+   }
+
+   .destination-content p {
+     font-size: 1rem;
+   }
+ }
+
+ @media (max-width: 768px) {
+   .dest-container {
+     padding: 0 15px;
+     margin: 30px auto;
+   }
+
+   .sidebar {
+     padding: 15px;
+   }
+
+   .sidebar a {
+     padding: 10px 15px;
+     font-size: 1rem;
+   }
+
+   .destination-content h2 {
+     font-size: 1.5rem;
+   }
+
+   .destination-content p {
+     font-size: 0.95rem;
+     line-height: 1.6;
+   }
+
+   .destination-content .quote-section {
+     padding: 20px;
+   }
+
+   .destination-content .quote-section .quote-text {
+     font-size: 1rem;
+   }
+ }
+
+ @media (max-width: 480px) {
+   .dest-container {
+     margin: 20px auto;
+     gap: 15px;
+   }
+
+   .sidebar a {
+     padding: 8px 12px;
+     font-size: 0.95rem;
+     margin-bottom: 8px;
+   }
+
+   .destination-content h2 {
+     font-size: 1.35rem;
+   }
+
+   .destination-content h5 {
+     font-size: 1.1rem;
+   }
+
+   .destination-content p {
+     font-size: 0.9rem;
+   }
+ }
+
+ /* Map container */
+ #map {
+   height: 400px;
+   width: 100%;
+   border-radius: 8px;
+ }
+
+ @media (max-width: 768px) {
+   #map {
+     height: 300px;
+   }
+ }
+
+ @media (max-width: 480px) {
+   #map {
+     height: 250px;
+   }
+ }

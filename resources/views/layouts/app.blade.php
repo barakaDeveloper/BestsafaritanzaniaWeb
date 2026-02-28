@@ -1,0 +1,9 @@
+@include('partials.header')
+<main>
+	@yield('content')
+</main>
+@include('partials.footer')
+@yield('scripts')
+@yield('scripts_extra')
+</body>
+</html>
