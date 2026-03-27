@@ -9,6 +9,9 @@ use App\Http\Controllers\Admin\CategoryAdminController;
 use App\Http\Controllers\Admin\MediaAdminController;
 use App\Http\Controllers\Admin\SeoAdminController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\HikingTourController;
+use App\Http\Controllers\Admin\HikingPageSettingsController;
+use App\Http\Controllers\Admin\EnquiryController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
@@ -39,6 +42,15 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Media Manager
     Route::resource('media', MediaAdminController::class)->only(['index', 'upload', 'destroy']);
     Route::post('media/upload', [MediaAdminController::class, 'upload'])->name('media.upload');
+
+    // Hiking Tours
+    Route::resource('hiking', HikingTourController::class);
+    Route::post('hiking/{hiking}/toggle-active', [HikingTourController::class, 'toggleActive'])->name('hiking.toggleActive');
+    Route::post('hiking/{hiking}/toggle-featured', [HikingTourController::class, 'toggleFeatured'])->name('hiking.toggleFeatured');
+
+    // Enquiries
+    Route::resource('enquiries', EnquiryController::class);
+    Route::get('enquiries/export', [EnquiryController::class, 'export'])->name('enquiries.export');
 
     // SEO Settings
     Route::resource('seo', SeoAdminController::class)->only(['index', 'update']);

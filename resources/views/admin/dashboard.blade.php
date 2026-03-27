@@ -11,7 +11,7 @@
 <!-- Page Header -->
 <div class="page-header">
     <div class="page-header-left">
-        <h1>Welcome back, {{ Auth::user()->name }} 👋</h1>
+        <h1>Welcome back, {{ Auth::user()->name }}</h1>
         <p>Here's what's happening with your safari website today.</p>
     </div>
     <div class="d-flex gap-2">

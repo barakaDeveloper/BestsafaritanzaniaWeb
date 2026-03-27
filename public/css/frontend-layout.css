@@ -1,0 +1,1598 @@
+/*=============================================================================
+  BEST Safari Tanzania — navbar.css
+  ─────────────────────────────────────────────────────────────────────────────
+  Sections in this file:
+
+  [GLOBAL]        Universal base resets, typography, images, links
+  [FLOATING]      WhatsApp button & Back-to-top button
+  [HERO]          Hero section & slider text (shared across all pages)
+  [FOOTER]        Footer layout, widgets, social icons, copyright
+  [NAVBAR BASE]   Desktop floating pill navbar
+  [NAVBAR MOBILE] Mobile dropdown panel & overlay
+  [BREAKPOINTS]   ≥1920px → 1400px → 1200px → 992px → ≤991px →
+                  768px → 540px → 430px → 390px → 375px →
+                  321px → ≤320px → LANDSCAPE → PRINT
+=============================================================================*/
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [GLOBAL]  Universal base resets, typography, images, links
+   ───────────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+    box-sizing : border-box;
+}
+
+html {
+    overflow-x : hidden;
+    width      : 100%;
+}
+
+body {
+    font-family    : 'Poppins', Arial, sans-serif;
+    font-size      : 16px;
+    font-weight    : 400;
+    line-height    : 1.8;
+    color          : #555555;
+    background     : #ffffff;
+    margin         : 0;
+    padding        : 0;
+    overflow-x     : hidden;
+    box-sizing     : border-box;
+}
+
+body p,
+body li {
+    font-size : 15px;
+    color     : rgb(100, 98, 98);
+    line-height: 1.75;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family : 'Poppins', Arial, sans-serif;
+    font-weight : 600;
+    line-height : 1.4;
+    color       : rgba(0, 0, 0, 0.82);
+    margin-top  : 0;
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 2rem;   }
+h3 { font-size: 1.7rem; }
+h4 { font-size: 1.45rem;}
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem;   }
+
+/* Links */
+a {
+    color           : #049541;
+    text-decoration : none;
+    transition      : color 0.28s ease;
+}
+
+a:hover,
+a:focus {
+    color           : #049541;
+    text-decoration : none;
+    outline         : none;
+}
+
+/* Responsive images */
+img {
+    max-width       : 100%;
+    height          : auto;
+    vertical-align  : middle;
+    border-style    : none;
+}
+
+svg {
+    overflow       : hidden;
+    vertical-align : middle;
+}
+
+/* Paragraph & list spacing */
+p  { margin-top: 0; margin-bottom: 1rem; }
+ol,
+ul { margin-top: 0; margin-bottom: 1rem; }
+
+/* Horizontal rule */
+hr {
+    margin-top    : 1rem;
+    margin-bottom : 1rem;
+    border        : 0;
+    border-top    : 1px solid rgba(0,0,0,0.1);
+}
+
+/* Section heading component */
+.heading-section .subheading {
+    font-size   : 28px;
+    display     : block;
+    margin-bottom: 5px;
+    color       : #049541;
+    font-weight : 600;
+    font-family : 'Great Vibes', cursive;
+}
+
+.heading-section h2 {
+    font-size   : 38px;
+    font-weight : 700;
+    line-height : 1.4;
+    color       : rgba(0,0,0,0.82);
+}
+
+@media (max-width: 767px) {
+    .heading-section h2 { font-size: 26px; }
+    body p, body li     { font-size: 14px; }
+}
+
+/* About image */
+.about-image { border-radius: 25px; }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [FLOATING]  WhatsApp button & Back-to-top button
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* WhatsApp float */
+.whatsapp_float {
+    position         : fixed;
+    bottom           : 20px;
+    right            : 20px;
+    background-color : #25d366;
+    color            : white;
+    border-radius    : 50px;
+    padding          : 10px 15px;
+    box-shadow       : 2px 2px 5px rgba(0,0,0,0.3);
+    z-index          : 1000;
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    transition       : transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    font-size        : 16px;
+    max-width        : 100%;
+}
+
+.whatsapp_float:hover {
+    background-color : #128c7e;
+    transform        : scale(1.1);
+    cursor           : pointer;
+}
+
+.whatsapp-icon {
+    font-size  : 24px;
+    transition : transform 0.3s ease-in-out;
+}
+
+.whatsapp_float:hover .whatsapp-icon {
+    color     : #fff;
+    transform : scale(1.3);
+}
+
+.whatsapp-label {
+    margin-left : 10px;
+    font-size   : 14px;
+    font-weight : bold;
+    color       : white;
+    transition  : opacity 0.3s ease-in-out;
+}
+
+/* Back to top */
+.back-to-top {
+    position         : fixed;
+    bottom           : 20px;
+    left             : 18px;
+    background-color : #25d366;
+    color            : white;
+    border-radius    : 50px;
+    padding          : 5px 10px;
+    box-shadow       : 2px 2px 5px rgba(0,0,0,0.3);
+    z-index          : 1000;
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    transition       : transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    font-size        : 16px;
+    max-width        : 100%;
+}
+
+.back-to-top:hover {
+    background-color : #128c7e;
+    transform        : scale(1.1);
+    cursor           : pointer;
+}
+
+.back-to-top:hover span,
+.back-to-top:hover i { color: white; }
+
+/* Floating buttons — responsive */
+@media (max-width: 992px) {
+    .whatsapp_float { bottom: 15px; right: 15px; padding: 10px 12px; }
+    .whatsapp-label { font-size: 12px; }
+    .whatsapp-icon  { font-size: 22px; }
+    .back-to-top    { bottom: 10px; left: 10px; padding: 8px 10px; border-radius: 40px; }
+}
+
+@media (max-width: 768px) {
+    .whatsapp_float { bottom: 10px; right: 10px; padding: 8px 10px; border-radius: 40px; }
+    .whatsapp-label { margin-left: 6px; font-size: 10px; }
+    .whatsapp-icon  { font-size: 22px; }
+    .back-to-top    { bottom: 10px; left: 10px; padding: 8px 10px; border-radius: 40px; }
+}
+
+@media (max-width: 576px) {
+    .whatsapp_float  { bottom: 80px; right: 15px; padding: 8px 12px; }
+    .whatsapp-label  { display: none; }
+    .back-to-top     { bottom: 20px; left: 15px; padding: 5px 8px; }
+}
+
+@media (max-width: 480px) {
+    .whatsapp_float { padding: 6px 8px; }
+    .whatsapp-icon  { font-size: 20px; }
+    .back-to-top    { padding: 6px 8px; border-radius: 40px; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [HERO]  Hero section & slider text (shared across all pages)
+   ───────────────────────────────────────────────────────────────────────── */
+
+.hero-wrap {
+    width                : 100%;
+    height               : 100%;
+    position             : relative;
+    background-size      : cover;
+    background-repeat    : no-repeat;
+    background-position  : center center;
+    background-attachment: fixed;
+}
+
+.hero-wrap .overlay {
+    position   : absolute;
+    inset      : 0;
+    content    : "";
+    opacity    : 0.82;
+    background : rgba(17, 17, 17, 0.9);
+}
+
+.slider-text { position: relative; }
+
+.slider-text .subheading {
+    font-size   : 28px;
+    color       : #049541;
+    font-family : 'Arizonia', cursive;
+}
+
+.slider-text h1 {
+    font-size   : 54px;
+    color       : #fff;
+    line-height : 1.2;
+    font-weight : 700;
+}
+
+.slider-text p {
+    font-size   : 19px;
+    line-height : 1.55;
+    font-weight : 300;
+    color       : rgba(255,255,255,0.92);
+}
+
+.slider-text p.caps {
+    font-weight : 400;
+    font-size   : 16px;
+}
+
+.slider-text .breadcrumbs {
+    font-size     : 16px;
+    margin-bottom : 1px;
+    padding-bottom: 10px;
+    font-weight   : 400;
+}
+
+.slider-text .breadcrumbs span      { color: rgba(255,255,255,0.82); }
+.slider-text .breadcrumbs span a    { color: white; }
+.slider-text .breadcrumbs span a:hover { color: #049541; }
+
+.slider-text .bread {
+    font-weight   : 700;
+    padding-top   : 15px;
+    margin-bottom : 250px;
+}
+
+/* Hero responsive */
+@media (max-width: 991px) {
+    body            { margin: 0; overflow-x: hidden; }
+    .slider-text h1 { font-size: 38px; }
+}
+
+@media (max-width: 767px) {
+    body            { margin: 0; overflow-x: hidden; }
+    .slider-text h1 { font-size: 28px; }
+    .slider-text p  { font-size: 15px; }
+}
+
+/* Destination hero */
+.destination-list-hero {
+    width               : 100%;
+    min-height          : 100vh;
+    background-size     : cover;
+    background-repeat   : no-repeat;
+    background-position : center center;
+    position            : relative;
+}
+
+.hero-wrap-dest .overlay,
+.overlay-per-destination {
+    position   : absolute;
+    inset      : 0;
+    content    : "";
+    opacity    : 0.8;
+    background : #000000;
+}
+
+.hero-wrap-dest .container {
+    height           : 100%;
+    display          : flex;
+    align-items      : flex-end;
+    justify-content  : center;
+    max-width        : 1240px;
+    margin           : 0 auto;
+    padding-left     : 60px;
+    padding-right    : 60px;
+}
+
+@media (max-width: 767px) {
+    .destination-list-hero       { min-height: 40vh; }
+    .hero-wrap-dest .container   { align-items: center; }
+    .hero-wrap-dest .container   { padding-left: 20px; padding-right: 20px; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [FOOTER]  Footer layout, widgets, social icons, copyright
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Copyright block visibility */
+.copylight-block-1,
+.copylight-block-2 { display: none; }
+
+.copyright { margin-left: 25px !important; }
+
+@media (min-width: 992px) {
+    .copylight-block-1,
+    .copylight-block-2 { display: inline; }
+}
+
+/* Footer base */
+.ftco-footer {
+    font-size        : 16px;
+    padding          : 7em 0;
+    position         : relative;
+    z-index          : 0;
+    background-color : rgb(2, 52, 64) !important;
+    width            : 100%;
+}
+
+.ftco-footer .ftco-footer-logo {
+    text-transform : uppercase;
+    letter-spacing : 0.1em;
+}
+
+.ftco-footer .ftco-footer-widget h2 {
+    font-size     : 18px;
+    font-weight   : 700;
+    color         : #fff !important;
+    margin-bottom : 30px;
+}
+
+.ftco-footer p     { color: #fff; }
+.ftco-footer a     { color: #fff; transition: color 0.3s ease; }
+.ftco-footer a:hover { color: rgb(4, 149, 65); }
+
+.ftco-footer .ftco-heading-2 {
+    font-size   : 17px;
+    font-weight : 400;
+    color       : #fff;
+}
+
+/* Social icons */
+.ftco-footer-social {
+    display : flex;
+    gap     : 12px;
+    padding : 0;
+    margin  : 0;
+    list-style: none;
+}
+
+.ftco-footer-social li a {
+    display         : inline-flex;
+    align-items     : center;
+    justify-content : center;
+    width           : 40px;
+    height          : 40px;
+    border-radius   : 50%;
+    background      : #22a570;
+    color           : #fff;
+    font-size       : 16px;
+    transition      : all 0.3s ease;
+    text-decoration : none;
+    float           : none;
+    position        : relative;
+}
+
+.ftco-footer-social li a span {
+    position  : absolute;
+    font-size : 18px;
+    top       : 50%;
+    left      : 50%;
+    transform : translate(-50%, -50%);
+    color     : #fff !important;
+}
+
+.ftco-footer-social li a:hover {
+    background-color : #1a7d54;
+    transform        : scale(1.15);
+    box-shadow       : 0 4px 12px rgba(34,165,112,0.3);
+    color            : #fff;
+}
+
+/* Footer widget links */
+.ftco-footer .ftco-footer-widget ul {
+    padding    : 0;
+    margin     : 0;
+    list-style : none;
+}
+
+.ftco-footer .ftco-footer-widget ul li a {
+    color           : #fff !important;
+    text-decoration : none;
+    transition      : color 0.3s ease;
+    padding         : 4px 0;
+    display         : block;
+}
+
+.ftco-footer .ftco-footer-widget ul li a:hover { color: #22a570 !important; }
+
+/* Contact icons list */
+.contact-icons {
+    list-style : none;
+    padding    : 0;
+    margin     : 0;
+}
+
+.contact-icons li {
+    display       : flex;
+    align-items   : flex-start;
+    gap           : 10px;
+    margin-bottom : 1rem;
+}
+
+.contact-icons .icon {
+    color      : #22a570;
+    font-size  : 1.2rem;
+    min-width  : 20px;
+    text-align : center;
+}
+
+.contact-icons .contact-text {
+    line-height : 1.5;
+    color       : #fff !important;
+}
+
+.contact-icons a { color: #fff !important; text-decoration: none; }
+.contact-icons a:hover { color: #22a570 !important; }
+
+/* Footer small nav */
+.footer-small-nav > li { display: inline-block; }
+.footer-small-nav > li a { margin: 0 10px 10px 0; }
+.footer-small-nav > li a:hover,
+.footer-small-nav > li a:focus { color: rgb(4, 149, 65); }
+
+/* Copyright responsive — specific device overrides */
+.ftco-footer .copyright .copyright-text { color: #fff; }
+
+@media (width: 344px)  { .ftco-footer .copyright .copyright-text { margin-left: 0; } }
+@media (width: 360px)  { .ftco-footer .copyright .copyright-text { padding-left: 30px; } }
+
+@media only screen and (min-width: 428px) and (max-width: 440px) {
+    .ftco-footer .copyright .copyright-text { padding-left: 30px; }
+}
+
+@media only screen and (min-width: 800px) and (max-width: 884px) {
+    .ftco-footer .copyright .copyright-text { padding-left: 200px; }
+}
+
+@media only screen and (min-width: 1000px) and (max-width: 1114px) {
+    .copylight-block-1, .copylight-block-2 { display: none; }
+    .ftco-footer .copyright .copyright-text { padding-left: 330px; }
+}
+
+@media (max-width: 768px) {
+    .ftco-footer .copyright .copyright-text { margin-left: 30px; }
+}
+
+@media (width: 768px) { .ftco-footer .copyright .copyright-text { margin-left: 200px; } }
+@media (width: 360px) { .ftco-footer .copyright .copyright-text { margin-left: 0; } }
+@media (width: 820px) { .ftco-footer .copyright .copyright-text { margin-left: 200px; } }
+@media (width: 853px) { .ftco-footer .copyright .copyright-text { margin-left: 200px; } }
+
+@media (width: 1024px) {
+    .ftco-footer .copyright .copyright-text { margin-left: 300px; }
+    .copylight-block-1, .copylight-block-2 { display: none; }
+}
+
+@media (width: 912px) {
+    .ftco-footer .copyright .copyright-text { margin-left: 200px; }
+    .copylight-block-1, .copylight-block-2 { display: none; }
+}
+
+/* Footer responsive — tablets */
+@media (max-width: 768px) {
+    .ftco-footer {
+        padding-top    : 40px;
+        padding-bottom : 20px;
+    }
+
+    .ftco-footer .ftco-footer-widget h2 {
+        font-size  : 1.1rem;
+        margin-top : 1.5rem;
+    }
+
+    .ftco-footer .ftco-footer-widget:first-child h2 { margin-top: 0; }
+
+    .ftco-footer-social {
+        justify-content : center;
+        gap             : 10px;
+    }
+
+    .ftco-footer-social li a { width: 36px; height: 36px; }
+
+    .contact-icons li    { margin-bottom: 0.8rem; }
+    .contact-icons .icon { font-size: 1rem; }
+}
+
+/* Footer responsive — phones */
+@media (max-width: 576px) {
+    .ftco-footer .ftco-footer-widget p {
+        font-size   : 0.85rem;
+        line-height : 1.6;
+        color       : #fff !important;
+    }
+
+    .ftco-footer-social             { gap: 8px; }
+    .ftco-footer-social li a        { width: 34px; height: 34px; font-size: 0.8rem; }
+    .contact-icons li               { margin-bottom: 0.6rem; }
+    .contact-icons .icon            { font-size: 0.9rem; min-width: 18px; }
+    .contact-icons .contact-text    { font-size: 0.85rem; }
+
+    .ftco-footer .list-unstyled a {
+        font-size   : 0.85rem;
+        padding-top : 0.4rem !important;
+        padding-bottom: 0.4rem !important;
+        color       : #fff !important;
+    }
+
+    .ftco-footer .list-unstyled a:hover { color: #22a570 !important; }
+}
+
+/* Copyright decorative blocks */
+.copylight-block-1 {
+    margin-right     : 2%;
+    background-color : #fff;
+    color            : #fff;
+}
+
+.copylight-block-2 {
+    margin-left      : 2%;
+    background-color : #fff;
+    color            : #fff;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CSS VARIABLES  (navbar-specific)
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+    --nav-green      : #63AB45;
+    --nav-green-dark : #4a8a35;
+    --nav-white      : #ffffff;
+    --nav-dark       : #1C231F;
+    --nav-gray       : #444444;
+    --nav-border     : #e4e4e4;
+    --nav-shadow     : 0 2px 10px rgba(0,0,0,0.07), 0 8px 30px rgba(0,0,0,0.08);
+    --nav-height     : 80px;
+    --nav-radius     : 14px;
+    --nav-transition : all 0.28s ease;
+    --nav-side-gap   : 20px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [NAVBAR BASE]  Desktop floating pill
+   ───────────────────────────────────────────────────────────────────────── */
+
+nav.navbar.white-navbar,
+.navbar.white-navbar,
+#ftco-navbar.white-navbar {
+    background       : #ffffff !important;
+    background-color : #ffffff !important;
+    box-shadow       : var(--nav-shadow);
+    position         : fixed !important;
+    top              : 12px;
+    left             : 50%;
+    transform        : translateX(-50%);
+    z-index          : 9999;
+    height           : var(--nav-height);
+    width            : calc(100% - (var(--nav-side-gap) * 2));
+    max-width        : 1300px;
+    display          : flex !important;
+    align-items      : center;
+    justify-content  : space-between;
+    border-radius    : var(--nav-radius);
+    border           : 1.5px solid var(--nav-border);
+    padding          : 0 20px;
+    transition       : var(--nav-transition);
+    opacity          : 1 !important;
+    backdrop-filter  : none;
+}
+
+.navbar-toggler {
+    align-self: center;
+}
+
+.navbar.white-navbar .container {
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    width           : 100%;
+    max-width       : 100% !important;
+    padding-left    : 0 !important;
+    padding-right   : 0 !important;
+    margin          : 0;
+    height          : 100%;
+}
+
+/* Logo */
+.navbar.white-navbar .navbar-brand {
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    gap             : 10px;
+    flex-shrink     : 0;
+    margin-right    : auto;
+    text-decoration : none;
+    height          : 100%;
+    padding         : 0;
+}
+
+.navbar.white-navbar .nav-logo {
+    height  : 38px;
+    width   : auto;
+    display : block;
+    max-height: calc(var(--nav-height) - 30px);
+}
+
+.navbar.white-navbar .brand-text {
+    font-size   : 1.1rem;
+    font-weight : 700;
+    color       : var(--nav-dark);
+    line-height : 1.2;
+    white-space : nowrap;
+}
+
+.navbar.white-navbar .brand-text span strong { color: var(--nav-green); }
+
+/* Desktop nav links */
+.navbar.white-navbar .mobile-nav-collapse {
+    display         : flex !important;
+    flex-grow       : 1;
+    justify-content : flex-end;
+    align-items     : center;
+}
+
+.navbar.white-navbar .navbar-nav {
+    display        : flex;
+    flex-direction : row;
+    align-items    : center;
+    margin         : 0;
+    padding        : 0;
+    gap            : 2px;
+    list-style     : none;
+}
+
+.navbar.white-navbar .nav-link {
+    color           : var(--nav-gray) !important;
+    font-weight     : 600;
+    font-size       : 14px;
+    padding         : 8px 14px !important;
+    letter-spacing  : 0.4px;
+    position        : relative;
+    transition      : var(--nav-transition);
+    white-space     : nowrap;
+    text-decoration : none;
+    border-radius   : 6px;
+}
+
+.navbar.white-navbar .nav-link::after {
+    content          : '';
+    position         : absolute;
+    bottom           : 3px;
+    left             : 14px;
+    right            : 14px;
+    height           : 2px;
+    background       : var(--nav-green);
+    transform        : scaleX(0);
+    transform-origin : center;
+    transition       : transform 0.28s ease;
+    border-radius    : 2px;
+}
+
+.navbar.white-navbar .nav-link:hover {
+    color      : var(--nav-green) !important;
+    background : rgba(99,171,69,0.06);
+}
+
+.navbar.white-navbar .nav-link:hover::after,
+.navbar.white-navbar .nav-item.active .nav-link::after { transform: scaleX(1); }
+
+.navbar.white-navbar .nav-item.active .nav-link { color: var(--nav-green) !important; }
+
+/* Dropdown Menu */
+.navbar.white-navbar .nav-item.dropdown {
+    position: relative;
+}
+
+.navbar.white-navbar .nav-link.dropdown-toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+.navbar.white-navbar .nav-link.dropdown-toggle::after {
+    display: inline-block;
+    margin-left: 5px;
+    content: "\f107";
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+    font-weight: 900;
+    border: none;
+    font-size: 12px;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.navbar.white-navbar .nav-item.dropdown:hover .nav-link.dropdown-toggle::after,
+.navbar.white-navbar .nav-item.dropdown.show .nav-link.dropdown-toggle::after {
+    transform: rotate(180deg);
+}
+
+.navbar.white-navbar .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 200px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    padding: 10px 0;
+    margin-top: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, margin-top 0.3s ease;
+    z-index: 1000;
+    border: 1px solid #e4e4e4;
+}
+
+/* Invisible bridge to prevent dropdown from closing when moving mouse */
+.navbar.white-navbar .dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+}
+
+.navbar.white-navbar .nav-item.dropdown:hover .dropdown-menu,
+.navbar.white-navbar .nav-item.dropdown.show .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    margin-top: 8px;
+}
+
+/* Mobile dropdown - always visible on small screens */
+@media (max-width: 991px) {
+    .navbar.white-navbar .nav-item.dropdown {
+        display: block;
+    }
+    
+    .navbar.white-navbar .nav-link.dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .navbar.white-navbar .nav-link.dropdown-toggle::after {
+        display: inline-block;
+    }
+    
+    .navbar.white-navbar .nav-item.dropdown .dropdown-menu {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        padding: 0 0 0 20px;
+        margin: 0;
+        opacity: 1;
+        visibility: visible;
+        background: transparent;
+    }
+    
+    .navbar.white-navbar .dropdown-menu .dropdown-item {
+        display: block;
+        padding: 12px 16px;
+        color: var(--nav-dark);
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .navbar.white-navbar .dropdown-menu .dropdown-item:last-child {
+        border-bottom: none;
+    }
+    
+    .navbar.white-navbar .dropdown-menu::before {
+        display: none;
+    }
+}
+
+.navbar.white-navbar .dropdown-menu .dropdown-item {
+    display: block;
+    padding: 12px 24px;
+    color: var(--nav-dark);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.navbar.white-navbar .dropdown-menu .dropdown-item:hover {
+    background: rgba(99,171,69,0.08);
+    color: var(--nav-green);
+    padding-left: 28px;
+}
+
+/* Book Now button */
+.navbar.white-navbar .nav-book-btn {
+    background      : var(--nav-green);
+    color           : #ffffff !important;
+    padding         : 10px 24px;
+    border-radius   : 30px;
+    font-weight     : 700;
+    font-size       : 13px;
+    text-transform  : uppercase;
+    letter-spacing  : 0.8px;
+    margin-left     : 18px;
+    flex-shrink     : 0;
+    transition      : var(--nav-transition);
+    text-decoration : none;
+    white-space     : nowrap;
+    display         : inline-flex;
+    align-items     : center;
+    justify-content : center;
+    border          : none;
+}
+
+.navbar.white-navbar .nav-book-btn:hover {
+    background : var(--nav-green-dark);
+    transform  : translateY(-2px);
+    box-shadow : 0 6px 22px rgba(99,171,69,0.42);
+    color      : #ffffff !important;
+}
+
+/* Hamburger (hidden on desktop) */
+.navbar-toggler {
+    display          : none !important;
+    align-items      : center;
+    justify-content  : center;
+    width            : 44px;
+    height           : 44px;
+    min-width        : 44px;
+    border           : 2px solid var(--nav-green) !important;
+    border-radius    : 10px !important;
+    background       : #ffffff !important;
+    background-color : #ffffff !important;
+    cursor           : pointer;
+    padding          : 0 !important;
+    flex-shrink      : 0;
+    transition       : var(--nav-transition);
+    outline          : none !important;
+    box-shadow       : none !important;
+    -webkit-appearance: none;
+    appearance       : none;
+    align-self       : center;
+}
+
+.navbar-toggler:focus,
+.navbar-toggler:focus-visible {
+    outline    : none !important;
+    box-shadow : 0 0 0 3px rgba(99,171,69,0.2) !important;
+}
+
+.navbar-toggler:hover        { background-color: rgba(99,171,69,0.07) !important; }
+.navbar-toggler.active       { background-color: rgba(99,171,69,0.10) !important; }
+
+.navbar-toggler .toggler-icon {
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    width           : 100%;
+    height          : 100%;
+    pointer-events  : none;
+    transition      : transform 0.28s ease;
+}
+
+.navbar-toggler .toggler-icon i {
+    color       : #63AB45 !important;
+    font-size   : 18px !important;
+    line-height : 1 !important;
+    display     : block !important;
+    font-family : "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome" !important;
+    font-weight : 900 !important;
+    opacity     : 1 !important;
+}
+
+.navbar-toggler.active .toggler-icon { transform: rotate(90deg); }
+
+/* Header spacer */
+.header-spacer { height: calc(var(--nav-height) + 22px); }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [NAVBAR MOBILE]  Dropdown panel & click-away overlay
+   ───────────────────────────────────────────────────────────────────────── */
+
+.mobile-dropdown-panel {
+    display       : none;
+    position      : fixed;
+    top           : 102px;
+    left          : var(--nav-side-gap);
+    right         : var(--nav-side-gap);
+    background    : #ffffff;
+    border-radius : 14px;
+    box-shadow    : 0 10px 44px rgba(0,0,0,0.15);
+    border        : 1.5px solid var(--nav-border);
+    z-index       : 9998;
+    padding       : 10px 0 14px;
+    overflow      : hidden;
+}
+
+.mobile-dropdown-panel.show {
+    display   : block;
+    animation : navSlideDown 0.22s ease both;
+}
+
+@keyframes navSlideDown {
+    from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1);        }
+}
+
+.mobile-dropdown-panel .navbar-nav {
+    flex-direction : column !important;
+    align-items    : flex-start !important;
+    gap            : 0 !important;
+    padding        : 0 10px;
+    list-style     : none;
+    margin         : 0;
+}
+
+.mobile-dropdown-panel .nav-item {
+    width        : 100%;
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.mobile-dropdown-panel .nav-item:last-child { border-bottom: none; }
+
+.mobile-dropdown-panel .nav-link {
+    display         : flex !important;
+    align-items     : center;
+    color           : #1C231F !important;
+    font-weight     : 600;
+    font-size       : 15px;
+    padding         : 13px 14px !important;
+    width           : 100%;
+    border-radius   : 8px;
+    letter-spacing  : 0.3px;
+    transition      : var(--nav-transition);
+    text-decoration : none;
+}
+
+.mobile-dropdown-panel .nav-link::after { display: none !important; }
+
+.mobile-dropdown-panel .nav-link:hover {
+    background : rgba(99,171,69,0.07);
+    color      : var(--nav-green) !important;
+}
+
+.mobile-dropdown-panel .nav-book-btn-mobile {
+    display         : flex !important;
+    align-items     : center;
+    justify-content : center;
+    background      : #63AB45 !important;
+    color           : #ffffff !important;
+    border-radius   : 30px !important;
+    font-weight     : 700 !important;
+    font-size       : 13px !important;
+    text-transform  : uppercase !important;
+    letter-spacing  : 0.8px !important;
+    padding         : 13px 20px !important;
+    margin          : 10px 10px 0 !important;
+    text-decoration : none !important;
+    transition      : var(--nav-transition) !important;
+    width           : calc(100% - 20px) !important;
+}
+
+.mobile-dropdown-panel .nav-book-btn-mobile:hover { background: #4a8a35 !important; }
+
+.mobile-nav-overlay {
+    display    : none;
+    position   : fixed;
+    inset      : 0;
+    z-index    : 9997;
+    background : transparent;
+}
+
+.mobile-nav-overlay.show { display: block; }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [BREAKPOINTS]
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── ≥1920px  iMac 24", Samsung Smart TV, QHD ── */
+@media (min-width: 1920px) {
+    .navbar.white-navbar              { max-width: 1700px; height: 88px; top: 14px; }
+    .navbar.white-navbar .container   { padding-left: 60px !important; padding-right: 60px !important; }
+    .navbar.white-navbar .nav-logo    { height: 52px; }
+    .navbar.white-navbar .brand-text  { font-size: 1.5rem; }
+    .navbar.white-navbar .nav-link    { font-size: 15px; padding: 10px 18px !important; }
+    .navbar.white-navbar .nav-book-btn{ font-size: 14px; padding: 12px 30px; }
+    .header-spacer                    { height: 110px; }
+}
+
+/* ── 1400–1919px  MacBook Pro 16", Dell Latitude ── */
+@media (min-width: 1400px) and (max-width: 1919px) {
+    .navbar.white-navbar              { max-width: 1380px; height: 82px; }
+    .navbar.white-navbar .container   { padding-left: 40px !important; padding-right: 40px !important; }
+    .navbar.white-navbar .nav-logo    { height: 46px; }
+    .navbar.white-navbar .brand-text  { font-size: 1.3rem; }
+    .navbar.white-navbar .nav-book-btn{ padding: 10px 24px; }
+    .header-spacer                    { height: 102px; }
+}
+
+/* ── 1200–1399px  MacBook Air, 1280/1366 laptops ── */
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .navbar.white-navbar              { max-width: 1260px; height: 76px; }
+    .navbar.white-navbar .container   { padding-left: 32px !important; padding-right: 32px !important; }
+    .navbar.white-navbar .nav-logo    { height: 42px; }
+    .navbar.white-navbar .brand-text  { font-size: 1.2rem; }
+    .navbar.white-navbar .nav-link    { font-size: 13px; padding: 8px 12px !important; }
+    .navbar.white-navbar .nav-book-btn{ font-size: 12px; padding: 9px 20px; margin-left: 14px; }
+    .header-spacer                    { height: 96px; }
+}
+
+/* ── 992–1199px  Small laptops, iPad Pro landscape ── */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .navbar.white-navbar {
+        left: 16px; right: 16px; transform: none; width: auto; max-width: none; height: 70px;
+    }
+    .navbar.white-navbar .container   { padding-left: 24px !important; padding-right: 24px !important; }
+    .navbar.white-navbar .nav-logo    { height: 38px; }
+    .navbar.white-navbar .brand-text  { font-size: 1.1rem; }
+    .navbar.white-navbar .nav-link    { font-size: 12.5px; padding: 7px 10px !important; }
+    .navbar.white-navbar .nav-book-btn{ font-size: 11.5px; padding: 8px 16px; margin-left: 10px; }
+    .header-spacer                    { height: 88px; }
+}
+
+/* ── ≤991px  ALL MOBILE & TABLET — hamburger mode ── */
+@media (max-width: 991px) {
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        left             : var(--nav-side-gap) !important;
+        right            : var(--nav-side-gap) !important;
+        top              : 10px !important;
+        transform        : none !important;
+        width            : auto !important;
+        max-width        : none !important;
+        height           : 72px !important;
+        min-height       : 72px !important;
+        border-radius    : 12px !important;
+        background       : #ffffff !important;
+        background-color : #ffffff !important;
+        border           : 1.5px solid #e0e0e0 !important;
+        box-shadow       : 0 4px 20px rgba(0,0,0,0.13) !important;
+        display          : flex !important;
+        align-items      : center !important;
+        opacity          : 1 !important;
+        backdrop-filter  : none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left  : 16px !important;
+        padding-right : 16px !important;
+        height        : 100%;
+        display       : flex !important;
+        align-items   : center !important;
+    }
+
+    .navbar.white-navbar .navbar-brand {
+        display      : flex !important;
+        align-items  : center !important;
+        gap          : 8px !important;
+        flex-shrink  : 0 !important;
+        margin-right : auto !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height      : 44px !important;
+        width       : auto !important;
+        display     : block !important;
+        flex-shrink : 0 !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        display     : block !important;
+        font-size   : 1rem !important;
+        font-weight : 700 !important;
+        color       : #1C231F !important;
+        white-space : nowrap !important;
+        line-height : 1.2 !important;
+    }
+
+    .navbar.white-navbar .brand-text span strong { color: #63AB45 !important; }
+
+    .navbar.white-navbar .mobile-nav-collapse    { display: none !important; }
+    .navbar.white-navbar .nav-book-btn,
+    .nav-book-btn.d-none.d-lg-block              { display: none !important; }
+
+    .navbar-toggler {
+        display          : flex !important;
+        width            : 44px !important;
+        height           : 44px !important;
+        min-width        : 44px !important;
+        flex-shrink      : 0 !important;
+        background       : #ffffff !important;
+        background-color : #ffffff !important;
+        border           : 2px solid #63AB45 !important;
+        border-radius    : 10px !important;
+        align-items      : center !important;
+        justify-content  : center !important;
+        padding          : 0 !important;
+        cursor           : pointer !important;
+        opacity          : 1 !important;
+    }
+
+    .navbar-toggler .toggler-icon {
+        display         : flex !important;
+        align-items     : center !important;
+        justify-content : center !important;
+        width           : 100% !important;
+        height          : 100% !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        color       : #63AB45 !important;
+        font-size   : 18px !important;
+        display     : block !important;
+        line-height : 1 !important;
+        font-family : "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome" !important;
+        font-weight : 900 !important;
+        opacity     : 1 !important;
+    }
+
+    .header-spacer { height: 94px; }
+
+    .mobile-dropdown-panel {
+        left  : var(--nav-side-gap);
+        right : var(--nav-side-gap);
+        top   : 94px;
+    }
+}
+
+/* ── 768–991px  Tablet portrait — iPad Mini, iPad Air, Galaxy Tab S7 ── */
+@media (min-width: 768px) and (max-width: 991px) {
+    :root { --nav-side-gap: 14px; }
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 78px !important;
+        min-height: 78px !important;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 46px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 1.15rem !important;
+    }
+
+    .navbar-toggler {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        font-size: 20px !important;
+    }
+
+    .header-spacer {
+        height: 100px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 100px !important;
+    }
+}
+
+/* ── 540–767px  Surface Duo, Galaxy Z Fold, large landscape phones ── */
+@media (min-width: 540px) and (max-width: 767px) {
+    :root { --nav-side-gap: 12px; }
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 74px !important;
+        min-height: 74px !important;
+        border-radius: 12px !important;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 42px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 1rem !important;
+    }
+
+    .navbar-toggler {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        font-size: 18px !important;
+    }
+
+    .header-spacer {
+        height: 96px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 96px !important;
+    }
+}
+
+/* ── 430–539px  iPhone Plus/Pro Max, Galaxy S-series wide ── */
+@media (min-width: 430px) and (max-width: 539px) {
+    :root { --nav-side-gap: 10px; }
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 70px !important;
+        min-height: 70px !important;
+        border-radius: 12px !important;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 40px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 0.95rem !important;
+    }
+
+    .navbar-toggler {
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        font-size: 17px !important;
+    }
+
+    .header-spacer {
+        height: 92px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 92px !important;
+    }
+}
+
+/* ── 390–429px  iPhone 12/13/14/15/16, Pixel 5, Galaxy S22 ── */
+@media (min-width: 390px) and (max-width: 429px) {
+    :root { --nav-side-gap: 10px; }
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 66px !important;
+        min-height: 66px !important;
+        border-radius: 12px !important;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left: 13px !important;
+        padding-right: 13px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 38px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 0.9rem !important;
+    }
+
+    .navbar-toggler {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        font-size: 16px !important;
+    }
+
+    .header-spacer {
+        height: 88px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 88px !important;
+    }
+}
+
+/* ── 375–389px  iPhone SE 2020, iPhone 6/7/8 ── */
+@media (min-width: 375px) and (max-width: 389px) {
+    :root { --nav-side-gap: 9px; }
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 64px !important;
+        min-height: 64px !important;
+        border-radius: 12px !important;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 36px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 0.85rem !important;
+    }
+
+    .navbar-toggler {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        border-radius: 9px !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        font-size: 15px !important;
+    }
+
+    .header-spacer {
+        height: 86px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 86px !important;
+    }
+}
+
+/* ── 321–374px  Galaxy A12, OPPO, Huawei, Xiaomi small ── */
+@media (min-width: 321px) and (max-width: 374px) {
+    :root { --nav-side-gap: 8px; }
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 62px !important;
+        min-height: 62px !important;
+        border-radius: 10px !important;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 34px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 0.8rem !important;
+    }
+
+    .navbar-toggler {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        border-width: 1.5px !important;
+        border-radius: 8px !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        font-size: 14px !important;
+    }
+
+    .header-spacer {
+        height: 84px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 84px !important;
+    }
+
+    .mobile-dropdown-panel .nav-link {
+        font-size: 13px !important;
+        padding: 11px 12px !important;
+    }
+
+    .mobile-dropdown-panel .nav-book-btn-mobile {
+        font-size: 12px !important;
+        padding: 11px !important;
+        margin: 8px 8px 0 !important;
+        width: calc(100% - 16px) !important;
+    }
+}
+
+/* ── ≤320px  iPhone 5, iPhone SE 2016 ── */
+@media (max-width: 320px) {
+    :root { --nav-side-gap: 7px; }
+
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 58px !important;
+        min-height: 58px !important;
+        border-radius: 10px !important;
+    }
+
+    .navbar.white-navbar .container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 32px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 0.75rem !important;
+        letter-spacing: -0.3px !important;
+    }
+
+    .navbar-toggler {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        border-width: 1.5px !important;
+        border-radius: 7px !important;
+    }
+
+    .navbar-toggler .toggler-icon i {
+        font-size: 13px !important;
+    }
+
+    .header-spacer {
+        height: 80px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 80px !important;
+        padding: 8px 0 12px;
+    }
+
+    .mobile-dropdown-panel .nav-link {
+        font-size: 12px !important;
+        padding: 10px 10px !important;
+    }
+
+    .mobile-dropdown-panel .nav-book-btn-mobile {
+        font-size: 11px !important;
+        padding: 10px !important;
+        margin: 6px 8px 0 !important;
+        width: calc(100% - 16px) !important;
+    }
+}
+
+/* ── LANDSCAPE  Any phone rotated ── */
+@media (max-width: 767px) and (orientation: landscape) {
+    nav.navbar.white-navbar,
+    .navbar.white-navbar,
+    #ftco-navbar.white-navbar {
+        height: 56px !important;
+        min-height: 56px !important;
+        top: 8px !important;
+        border-radius: 10px !important;
+    }
+
+    .navbar.white-navbar .nav-logo {
+        height: 34px !important;
+    }
+
+    .navbar.white-navbar .brand-text {
+        font-size: 0.85rem !important;
+    }
+
+    .navbar-toggler {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+    }
+
+    .header-spacer {
+        height: 78px !important;
+    }
+
+    .mobile-dropdown-panel {
+        top: 78px !important;
+        max-height: calc(100svh - 90px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mobile-dropdown-panel .nav-link {
+        padding: 10px 12px !important;
+    }
+}
+
+/* ── PRINT  Hide navigation when printing ── */
+@media print {
+    .navbar.white-navbar,
+    .navbar-toggler,
+    .mobile-dropdown-panel,
+    .mobile-nav-overlay,
+    .header-spacer,
+    .whatsapp_float,
+    .back-to-top {
+        display: none !important;
+    }
+}

@@ -51,23 +51,33 @@
      </a>
        
     </footer>
-    <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#fff"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#28a745"/></svg></div>
+    
+    <!-- Page Loader -->
+    <div id="ftco-loader" class="show fullscreen">
+        <svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#f8f9fa"/>
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#63AB45"/>
+        </svg>
+    </div>
  
- <script src="{{ asset('js/packages.js') }}"></script>
- <script src="{{ asset('js/jquery.min.js') }}"></script>
- <script src="{{ asset('js/jquery-migrate-3.0.1.min.js') }}"></script>
- <script src="{{ asset('js/popper.min.js') }}"></script>
- <script src="{{ asset('js/bootstrap.min.js') }}"></script>
- <script src="{{ asset('js/jquery.easing.1.3.js') }}"></script>
- <script src="{{ asset('js/jquery.waypoints.min.js') }}"></script>
- <script src="{{ asset('js/jquery.stellar.min.js') }}"></script>
- <script src="{{ asset('js/owl.carousel.min.js') }}"></script>
- <script src="{{ asset('js/jquery.magnific-popup.min.js') }}"></script>
- <script src="{{ asset('js/jquery.animateNumber.min.js') }}"></script>
- <script src="{{ asset('js/bootstrap-datepicker.js') }}"></script>
- <script src="{{ asset('js/scrollax.min.js') }}"></script>
- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
- <script src="{{ asset('js/google-map.js') }}"></script>
-<script src="{{ asset('js/main.js') }}"></script>
+  <!-- jQuery must load first -->
+  <script src="{{ asset('js/jquery.min.js') }}"></script>
+  <script src="{{ asset('js/jquery-migrate-3.0.1.min.js') }}"></script>
+  <script src="{{ asset('js/popper.min.js') }}"></script>
+  <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+  <script src="{{ asset('js/jquery.easing.1.3.js') }}"></script>
+  <script src="{{ asset('js/jquery.waypoints.min.js') }}"></script>
+  <script src="{{ asset('js/jquery.stellar.min.js') }}"></script>
+  <script src="{{ asset('js/owl.carousel.min.js') }}"></script>
+  <script src="{{ asset('js/jquery.magnific-popup.min.js') }}"></script>
+  <script src="{{ asset('js/jquery.animateNumber.min.js') }}"></script>
+  <script src="{{ asset('js/bootstrap-datepicker.js') }}"></script>
+  <script src="{{ asset('js/scrollax.min.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="{{ asset('js/google-map.js') }}"></script>
+  <script src="{{ asset('js/main.js') }}"></script>
+  <!-- packages.js loads last after jQuery and dependencies -->
+  <script src="{{ asset('js/packages.js') }}"></script>
+</body>
+</html>

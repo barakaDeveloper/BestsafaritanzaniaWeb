@@ -1,502 +1,737 @@
-body{
-      margin-top: 0px;
- }
-
- /* Main Container */
- .dest-container {
-   display: flex;
-   flex-direction: row;
-   margin: 50px auto;
-   max-width: 1400px;
-   gap: 30px;
-   padding: 0 20px;
- }
-
- /* Footer - Match container width and center */
- #footer.ftco-footer .container,
- .ftco-footer.bg-bottom .container {
-   max-width: 1400px !important;
-   margin: 0 auto !important;
-   padding: 0 20px !important;
- }
-
- #footer.ftco-footer .row,
- .ftco-footer.bg-bottom .row {
-   justify-content: center !important;
- }
-
- /* Related Destinations Section */
- .ftco-section.bg-light .container {
-   max-width: 1400px;
-   margin: 0 auto;
- }
-
- /* Content sections - Clean styling without borders */
- .destination-content {
-   display: none;
-   padding: 20px 0;
-   background: transparent;
- }
-
- .destination-content.active {
-   display: block !important;
-   opacity: 1 !important;
-   transform: none !important;
- }
-
- /* Remove inner borders and styling from content elements */
- .destination-content .tour-details,
- .destination-content .tour-info,
- .destination-content .trip-details,
- .destination-content .content-section,
- .destination-content .text {
-   background: transparent;
-   border: none;
-   box-shadow: none;
-   padding: 0;
- }
-
- /* Quote section - WITH BORDER BOX */
- .destination-content .quote-section {
-   background: #f9f9f9;
-   border: 2px solid #049541;
-   border-radius: 10px;
-   padding: 30px;
-   margin-top: 30px;
-   text-align: center;
- }
-
- .destination-content .quote-section .quote-text {
-   font-size: 1.25rem;
-   font-weight: 600;
-   color: #333;
-   display: block;
-   margin-bottom: 15px;
- }
-
- /* Summary section needs flex layout */
- #mainContent.destination-content.active {
-   display: flex;
-   flex-direction: row;
-   gap: 30px;
-   background: transparent;
- }
-
- #mainContent.destination-content.active .text {
-   flex: 1;
- }
-
- #mainContent.destination-content.active .image-container {
-   flex: 1;
- }
-
- /* Sidebar Navigation */
- .sidebar {
-   flex: 0 0 300px;
-   background-color: #fff;
-   border: 1px solid #049541;
-   border-radius: 10px;
-   padding: 25px 20px;
-   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-   height: fit-content;
-   position: sticky;
-   top: 20px;
- }
-
- .sidebar a {
-   display: block;
-   padding: 12px 20px;
-   margin-bottom: 12px;
-   text-decoration: none;
-   color: #333;
-   background-color: #f1f1f1;
-   border-radius: 8px;
-   font-size: 1.15rem;
-   font-weight: 500;
-   transition: all 0.3s ease;
-   border: 1px solid #049541;
- }
-
- .sidebar a i {
-   margin-right: 10px;
-   color: #049541;
- }
-
- .sidebar a:hover {
-   background-color: #049541;
-   color: white;
-   transform: translateX(5px);
- }
-
- .sidebar a.active {
-   background-color: #049541;
-   color: white;
- }
-
- /* Main Content Container - Remove border */
- .content-container {
-   flex: 1;
-   background-color: transparent;
-   padding: 0;
-   min-height: 500px;
-   overflow: visible;
- }
-
- /* Headings - Clean styling */
- .destination-content h5 {
-   font-weight: 500;
-   font-size: 1.25rem;
-   color: #333;
- }
-
- .destination-content h2, .destination-content h3 {
-   font-size: 2rem;
-   font-weight: 700;
-   margin-bottom: 20px;
-   color: #049541;
-   padding-bottom: 10px;
-   border-bottom: 2px solid #049541;
- }
-
- .destination-content h2 i {
-   margin-right: 10px;
- }
-
- /* Paragraphs - Better readability */
- .destination-content p {
-   font-size: 1.1rem;
-   line-height: 1.8;
-   color: #444;
-   margin-bottom: 20px;
- }
-
- /* Lists - NO BORDERS */
- .destination-content ul {
-   padding: 0;
-   margin: 0;
-   list-style: none;
- }
-
- .destination-content ul li {
-   margin-bottom: 15px;
-   padding: 10px 0;
-   border: none !important;
-   border-bottom: none !important;
-   list-style: none;
-   overflow: visible;
- }
-
- /* ===== TRIP LIST - CLEAN ICON STYLING ===== */
- 
- /* Trip list container - OVERRIDE packages.css */
- .destination-content .trip-list {
-   overflow: visible;
-   padding: 0;
-   margin: 0;
-   list-style: none;
-   position: relative;
- }
-
- /* Remove the vertical line from packages.css */
- .destination-content .trip-list::before {
-   display: none !important;
-   content: none !important;
-   background: none !important;
- }
-
- /* Trip list item - NO BORDERS, NO CHECKMARK */
- .destination-content .trip-list li {
-   overflow: visible;
-   padding: 12px 0;
-   margin-bottom: 12px;
-   border: none !important;
-   border-bottom: none !important;
-   list-style: none;
-   position: relative;
- }
-
- /* Remove the checkmark/tick from packages.css */
- .destination-content .trip-list li::before {
-   display: none !important;
-   content: none !important;
-   background: none !important;
- }
-
- /* The paragraph containing icon + title + description */
- .destination-content .trip-list li p {
-   display: flex;
-   align-items: flex-start;
-   margin: 0;
-   padding: 0;
-   overflow: visible;
- }
-
- /* THE ICON - Simple and visible */
- .destination-content .trip-list li p i:first-child {
-   display: inline-flex !important;
-   align-items: center;
-   justify-content: center;
-   min-width: 35px !important;
-   width: 35px !important;
-   height: 35px !important;
-   flex: 0 0 35px;
-   margin-right: 12px !important;
-   margin-left: 0 !important;
-   padding: 0 !important;
-   font-size: 1.2rem !important;
-   color: #049541 !important;
-   background-color: transparent !important;
-   border-radius: 0 !important;
-   text-align: center;
-   line-height: 35px !important;
-   flex-shrink: 0;
- }
-
- /* Strong text (title) */
- .destination-content .trip-list li p strong {
-   display: inline;
-   color: #333;
-   font-size: 1.05rem;
-   margin-right: 5px;
- }
-
- /* Text after strong */
- .destination-content .trip-list li p :not(i):not(strong) {
-   flex: 1;
- }
-
- /* Summary section icons */
- .destination-content ul li span {
-   display: inline-flex !important;
-   align-items: center;
-   justify-content: center;
-   min-width: 30px;
-   margin-right: 10px !important;
-   font-size: 1.1rem !important;
-   color: #049541 !important;
- }
-
- /* Seasonal info icons - Best Time section */
- .destination-content #best-time ul li {
-   display: flex;
-   align-items: flex-start;
-   gap: 12px;
-   padding: 10px 0;
-   border: none !important;
- }
-
- .destination-content #best-time ul li span {
-   display: inline-flex !important;
-   align-items: center;
-   justify-content: center;
-   min-width: 30px !important;
-   width: 30px !important;
-   height: 30px !important;
-   font-size: 1.1rem !important;
-   color: #049541 !important;
-   background-color: transparent !important;
-   flex-shrink: 0;
- }
-
- .destination-content #best-time ul li strong {
-   display: block;
-   margin-bottom: 5px;
-   color: #333;
- }
-
- .destination-content #best-time ul li p {
-   display: block;
-   margin-left: 0;
- }
-
- /* Location styling */
- .destination-content .location {
-   color: #049541;
-   font-size: 1.1rem;
-   font-weight: 500;
-   margin-bottom: 15px;
- }
-
- /* Images */
- .destination-content .image-container img {
-   width: 100%;
-   border-radius: 10px;
- }
-
- /* Map card */
- .destination-content .map-card {
-   background: transparent;
-   border-radius: 8px;
-   margin: 20px 0;
-   padding: 0;
- }
-
- /* ===== RESPONSIVE ICON SIZES ===== */
- @media (max-width: 768px) {
-   .destination-content .trip-list li {
-     padding: 10px 0;
-     margin-bottom: 10px;
-   }
-
-   .destination-content .trip-list li p i:first-child {
-     min-width: 30px !important;
-     width: 30px !important;
-     height: 30px !important;
-     flex: 0 0 30px;
-     font-size: 1rem !important;
-     line-height: 30px !important;
-     margin-right: 10px !important;
-   }
-
-   .destination-content .trip-list li p strong {
-     font-size: 1rem;
-   }
-
-   .destination-content #best-time ul li {
-     gap: 10px;
-     padding: 8px 0;
-   }
-
-   .destination-content #best-time ul li span {
-     min-width: 28px !important;
-     width: 28px !important;
-     height: 28px !important;
-     font-size: 1rem !important;
-   }
- }
-
- @media (max-width: 480px) {
-   .destination-content .trip-list li {
-     padding: 8px 0;
-     margin-bottom: 8px;
-   }
-
-   .destination-content .trip-list li p i:first-child {
-     min-width: 26px !important;
-     width: 26px !important;
-     height: 26px !important;
-     flex: 0 0 26px;
-     font-size: 0.9rem !important;
-     line-height: 26px !important;
-     margin-right: 8px !important;
-   }
-
-   .destination-content .trip-list li p strong {
-     font-size: 0.95rem;
-   }
-
-   .destination-content #best-time ul li span {
-     min-width: 24px !important;
-     width: 24px !important;
-     height: 24px !important;
-     font-size: 0.9rem !important;
-   }
- }
-
- /* Responsive Design */
- @media (max-width: 992px) {
-   .dest-container {
-     flex-direction: column;
-     gap: 20px;
-   }
-
-   .sidebar {
-     flex: none;
-     width: 100%;
-     position: relative;
-     top: 0;
-   }
-
-   .content-container {
-     width: 100%;
-   }
-
-   #mainContent.destination-content.active {
-     flex-direction: column;
-   }
-
-   .destination-content h2 {
-     font-size: 1.75rem;
-   }
-
-   .destination-content p {
-     font-size: 1rem;
-   }
- }
-
- @media (max-width: 768px) {
-   .dest-container {
-     padding: 0 15px;
-     margin: 30px auto;
-   }
-
-   .sidebar {
-     padding: 15px;
-   }
-
-   .sidebar a {
-     padding: 10px 15px;
-     font-size: 1rem;
-   }
-
-   .destination-content h2 {
-     font-size: 1.5rem;
-   }
-
-   .destination-content p {
-     font-size: 0.95rem;
-     line-height: 1.6;
-   }
-
-   .destination-content .quote-section {
-     padding: 20px;
-   }
-
-   .destination-content .quote-section .quote-text {
-     font-size: 1rem;
-   }
- }
-
- @media (max-width: 480px) {
-   .dest-container {
-     margin: 20px auto;
-     gap: 15px;
-   }
-
-   .sidebar a {
-     padding: 8px 12px;
-     font-size: 0.95rem;
-     margin-bottom: 8px;
-   }
-
-   .destination-content h2 {
-     font-size: 1.35rem;
-   }
-
-   .destination-content h5 {
-     font-size: 1.1rem;
-   }
-
-   .destination-content p {
-     font-size: 0.9rem;
-   }
- }
-
- /* Map container */
- #map {
-   height: 400px;
-   width: 100%;
-   border-radius: 8px;
- }
-
- @media (max-width: 768px) {
-   #map {
-     height: 300px;
-   }
- }
-
- @media (max-width: 480px) {
-   #map {
-     height: 250px;
-   }
- }
+/*=============================================================================
+  BEST Safari Tanzania — destination.css (Page-Specific)
+  ─────────────────────────────────────────────────────────────────────────────
+  This file contains ONLY styles unique to the Destinations page.
+  
+  Shared styles (filter tabs, cards, pagination, CTA, etc.) are in common.css
+ =============================================================================*/
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [SECTION SPACING]
+   ───────────────────────────────────────────────────────────────────────── */
+.destinations-section {
+    padding : 48px 0 56px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [DESTINATION-SPECIFIC CARD STYLES]
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Featured badge on cards - destination specific */
+.dest-card__featured {
+    position       : absolute;
+    top            : 16px;
+    right          : 16px;
+    background     : #f59e0b;
+    color          : #ffffff;
+    padding        : 5px 12px;
+    border-radius  : 20px;
+    font-size      : 0.72rem;
+    font-weight    : 700;
+    text-transform : uppercase;
+    letter-spacing : 0.5px;
+    line-height    : 1;
+    pointer-events : none;
+    display        : flex;
+    align-items    : center;
+    gap            : 4px;
+}
+
+.dest-card__featured i {
+    font-size : 0.7rem;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [DESTINATION DETAIL PAGE - Show]
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Section Wrapper */
+.dest-detail-section-wrapper {
+    background : #f0f0ee;
+    padding   : 30px 20px;
+}
+
+.dest-detail-section {
+    background    : #ffffff;
+    border-radius: 16px;
+    box-shadow   : 0 2px 24px rgba(0, 0, 0, 0.06);
+    overflow     : hidden;
+}
+
+.dest-detail-section .container {
+    max-width     : 1240px;
+    margin        : 0 auto;
+    padding-left  : 60px;
+    padding-right : 60px;
+}
+
+/* Quick Info Bar */
+.dest-quick-info {
+    display        : flex;
+    flex-wrap      : wrap;
+    gap            : 24px;
+    padding        : 20px 24px;
+    background    : #f8faf8;
+    border-radius : 12px;
+    margin-bottom : 32px;
+}
+
+.dest-quick-item {
+    display     : flex;
+    align-items : center;
+    gap         : 8px;
+    font-size  : 0.9rem;
+    color      : #444;
+}
+
+.dest-quick-item i {
+    color      : #63AB45;
+    font-size  : 1rem;
+}
+
+/* Two Column Layout */
+.dest-detail-layout {
+    display       : flex;
+    gap           : 40px;
+    padding-bottom: 60px;
+}
+
+/* Sidebar */
+.dest-sidebar {
+    flex            : 0 0 280px;
+    position        : sticky;
+    top             : 20px;
+    height          : fit-content;
+    background      : #f8faf8;
+    border-radius   : 12px;
+    border          : 1px solid #e8e8e8;
+    overflow        : hidden;
+}
+
+.dest-sidebar-header {
+    padding : 18px 20px;
+    background: #023440;
+    color   : #fff;
+}
+
+.dest-sidebar-header h4 {
+    margin      : 0;
+    font-size   : 1rem;
+    font-weight : 700;
+    display     : flex;
+    align-items : center;
+    gap         : 8px;
+}
+
+.dest-sidebar-nav {
+    padding : 10px;
+}
+
+.dest-sidebar-link {
+    display         : flex;
+    align-items     : center;
+    gap             : 12px;
+    padding         : 12px 16px;
+    color           : #444;
+    text-decoration : none;
+    border-radius   : 8px;
+    transition      : all 0.25s ease;
+    font-size       : 0.9rem;
+    font-weight     : 500;
+}
+
+.dest-sidebar-link i {
+    color      : #63AB45;
+    font-size  : 1rem;
+    width      : 20px;
+    text-align : center;
+}
+
+.dest-sidebar-link:hover {
+    background   : #f0faf0;
+    color        : #63AB45;
+}
+
+.dest-sidebar-link.active {
+    background   : #63AB45;
+    color        : #ffffff;
+}
+
+.dest-sidebar-link.active i {
+    color : #ffffff;
+}
+
+/* Sidebar CTA */
+.dest-sidebar-cta {
+    padding    : 20px;
+    background : #f0f4f0;
+    border-top : 1px solid #e8e8e8;
+}
+
+.dest-sidebar-cta h5 {
+    font-size    : 1rem;
+    font-weight  : 700;
+    margin       : 0 0 8px;
+    color        : #1C231F;
+}
+
+.dest-sidebar-cta p {
+    font-size  : 0.85rem;
+    color      : #666;
+    margin     : 0 0 16px;
+    line-height: 1.5;
+}
+
+.dest-sidebar-cta-btn {
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    gap             : 8px;
+    width           : 100%;
+    padding         : 12px;
+    background      : #63AB45;
+    color           : #ffffff;
+    border-radius   : 8px;
+    text-decoration : none;
+    font-weight     : 600;
+    font-size       : 0.9rem;
+    transition      : all 0.25s ease;
+    margin-bottom   : 10px;
+}
+
+.dest-sidebar-cta-btn:hover {
+    background  : #4a8a35;
+    color       : #ffffff;
+    transform   : translateY(-2px);
+}
+
+.dest-sidebar-cta-btn--secondary {
+    background   : #ffffff;
+    color        : #63AB45;
+    border       : 2px solid #63AB45;
+}
+
+.dest-sidebar-cta-btn--secondary:hover {
+    background : #f0faf0;
+    color      : #4a8a35;
+    border-color: #4a8a35;
+}
+
+/* Main Content */
+.dest-content {
+    flex        : 1;
+    min-width   : 0;
+}
+
+.dest-content-panel {
+    display : none;
+}
+
+.dest-content-panel.active {
+    display : block;
+}
+
+.dest-panel-header {
+    padding-bottom : 20px;
+    margin-bottom  : 24px;
+    border-bottom  : 2px solid #f0f0ee;
+}
+
+.dest-panel-header h2 {
+    font-size     : 1.6rem;
+    font-weight   : 800;
+    color         : #1C231F;
+    margin        : 0;
+    display       : flex;
+    align-items   : center;
+    gap           : 12px;
+}
+
+.dest-panel-header h2 i {
+    color : #63AB45;
+}
+
+.dest-panel-body {
+    color       : #444;
+    line-height : 1.7;
+}
+
+.dest-panel-body h2,
+.dest-panel-body h3,
+.dest-panel-body h4 {
+    color         : #1C231F;
+    margin-top    : 24px;
+    margin-bottom : 12px;
+}
+
+.dest-panel-body p {
+    margin-bottom : 16px;
+}
+
+.dest-lead {
+    font-size   : 1.1rem;
+    color       : #333;
+    font-weight : 500;
+    line-height : 1.7;
+}
+
+/* Images */
+.dest-main-image {
+    margin          : 24px 0;
+    border-radius   : 12px;
+    overflow        : hidden;
+    box-shadow      : 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dest-main-image img {
+    width        : 100%;
+    height       : auto;
+    display      : block;
+}
+
+/* Gallery Grid */
+.dest-gallery-grid {
+    display               : grid;
+    grid-template-columns : repeat(auto-fit, minmax(180px, 1fr));
+    gap                   : 16px;
+    margin                : 24px 0;
+}
+
+.dest-gallery-item {
+    border-radius : 10px;
+    overflow      : hidden;
+    aspect-ratio  : 4/3;
+}
+
+.dest-gallery-item img {
+    width        : 100%;
+    height       : 100%;
+    object-fit   : cover;
+    transition   : transform 0.4s ease;
+}
+
+.dest-gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Quick Features Grid */
+.dest-quick-features {
+    display               : grid;
+    grid-template-columns : repeat(auto-fit, minmax(200px, 1fr));
+    gap                   : 20px;
+    margin                : 24px 0;
+}
+
+.dest-quick-feature {
+    display     : flex;
+    gap         : 16px;
+    padding     : 20px;
+    background  : #f8faf8;
+    border-radius: 12px;
+    border      : 1px solid #e8e8e8;
+}
+
+.dest-quick-feature-icon {
+    width           : 48px;
+    height          : 48px;
+    background      : linear-gradient(135deg, #63AB45 0%, #4a8a35 100%);
+    border-radius   : 12px;
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    flex-shrink     : 0;
+}
+
+.dest-quick-feature-icon i {
+    color     : #ffffff;
+    font-size : 1.2rem;
+}
+
+.dest-quick-feature-content h4 {
+    font-size     : 1rem;
+    font-weight   : 700;
+    color         : #1C231F;
+    margin        : 0 0 6px;
+}
+
+.dest-quick-feature-content p {
+    font-size  : 0.9rem;
+    color      : #666;
+    margin     : 0;
+    line-height: 1.5;
+}
+
+/* Activities List */
+.dest-activities-list,
+.dest-transport-list,
+.dest-accommodation-list {
+    display               : grid;
+    grid-template-columns : repeat(auto-fit, minmax(280px, 1fr));
+    gap                   : 20px;
+    margin                : 20px 0;
+}
+
+.dest-activity-item,
+.dest-transport-item,
+.dest-accommodation-item {
+    display     : flex;
+    gap         : 16px;
+    padding     : 20px;
+    background  : #f8faf8;
+    border-radius: 12px;
+    border      : 1px solid #e8e8e8;
+    transition  : all 0.25s ease;
+}
+
+.dest-activity-item:hover {
+    border-color: #63AB45;
+    box-shadow  : 0 4px 15px rgba(99, 171, 69, 0.1);
+}
+
+.dest-activity-icon,
+.dest-transport-icon,
+.dest-accommodation-icon {
+    width           : 48px;
+    height          : 48px;
+    border-radius   : 12px;
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    flex-shrink     : 0;
+}
+
+.dest-activity-icon {
+    background: linear-gradient(135deg, #63AB45 0%, #4a8a35 100%);
+}
+
+.dest-transport-icon {
+    background: linear-gradient(135deg, #023440 0%, #034a5c 100%);
+}
+
+.dest-accommodation-icon {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.dest-activity-icon i,
+.dest-transport-icon i,
+.dest-accommodation-icon i {
+    color     : #ffffff;
+    font-size : 1.2rem;
+}
+
+.dest-activity-content h4,
+.dest-transport-content h4,
+.dest-accommodation-content h4 {
+    font-size     : 1rem;
+    font-weight   : 700;
+    color         : #1C231F;
+    margin        : 0 0 6px;
+}
+
+.dest-activity-content p,
+.dest-transport-content p,
+.dest-accommodation-content p {
+    font-size  : 0.9rem;
+    color      : #666;
+    margin     : 0;
+    line-height: 1.5;
+}
+
+/* Seasons Grid */
+.dest-seasons-grid {
+    display               : grid;
+    grid-template-columns : repeat(auto-fit, minmax(220px, 1fr));
+    gap                   : 20px;
+    margin                : 20px 0;
+}
+
+.dest-season-card {
+    text-align: center;
+    padding   : 24px 20px;
+    background : #f8faf8;
+    border-radius: 12px;
+    border      : 1px solid #e8e8e8;
+}
+
+.dest-season-card i {
+    font-size     : 2.5rem;
+    color         : #63AB45;
+    margin-bottom : 12px;
+}
+
+.dest-season-card h4 {
+    font-size     : 1.1rem;
+    font-weight   : 700;
+    color         : #1C231F;
+    margin        : 0 0 8px;
+}
+
+.dest-season-card p {
+    font-size  : 0.9rem;
+    color      : #666;
+    margin     : 0;
+    line-height: 1.5;
+}
+
+/* Action Buttons */
+.dest-action-buttons {
+    display        : flex;
+    flex-wrap      : wrap;
+    gap            : 16px;
+    margin-top     : 32px;
+    padding-top    : 24px;
+    border-top     : 2px solid #f0f0ee;
+}
+
+.dest-btn-primary,
+.dest-btn-secondary {
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 10px;
+    padding         : 14px 28px;
+    border-radius   : 30px;
+    font-weight     : 700;
+    font-size       : 0.95rem;
+    text-decoration : none;
+    transition      : all 0.28s ease;
+}
+
+.dest-btn-primary {
+    background: #63AB45;
+    color     : #ffffff;
+}
+
+.dest-btn-primary:hover {
+    background  : #4a8a35;
+    transform   : translateY(-2px);
+    box-shadow  : 0 6px 20px rgba(99, 171, 69, 0.4);
+    color       : #ffffff;
+}
+
+.dest-btn-secondary {
+    background: #ffffff;
+    color     : #63AB45;
+    border    : 2px solid #63AB45;
+}
+
+.dest-btn-secondary:hover {
+    background : #f0faf0;
+    color      : #4a8a35;
+    border-color: #4a8a35;
+}
+
+/* Related Section */
+.dest-related-section {
+    margin-top : 30px;
+    background : #f0f0ee;
+    padding    : 40px 20px;
+}
+
+.dest-related-section .container {
+    max-width     : 1240px;
+    margin        : 0 auto;
+    padding-left  : 60px;
+    padding-right : 60px;
+}
+
+.dest-related-header {
+    text-align : center;
+    margin-bottom : 32px;
+}
+
+.dest-related-header h2 {
+    font-size     : 1.8rem;
+    font-weight   : 800;
+    color         : #1C231F;
+    margin        : 0 0 8px;
+}
+
+.dest-related-header p {
+    font-size  : 1rem;
+    color      : #666;
+    margin     : 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   [RESPONSIVE]
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Desktop - 1200px+ */
+@media (min-width: 1200px) {
+    .dest-detail-section .container {
+        max-width: 1140px;
+    }
+}
+
+/* Tablet Landscape - 992px - 1199px */
+@media (max-width: 1199px) {
+    .dest-detail-section .container {
+        max-width     : 960px;
+        padding-left  : 30px;
+        padding-right : 30px;
+    }
+    
+    .dest-detail-layout {
+        gap: 30px;
+    }
+    
+    .dest-sidebar {
+        flex: 0 0 240px;
+    }
+}
+
+/* Tablet Portrait - 768px - 991px */
+@media (max-width: 991px) {
+    .dest-detail-section .container {
+        max-width     : 720px;
+        padding-left  : 24px;
+        padding-right : 24px;
+    }
+    
+    .dest-detail-layout {
+        flex-direction: column;
+    }
+    
+    .dest-sidebar {
+        flex      : none;
+        width     : 100%;
+        position  : static;
+    }
+    
+    .dest-sidebar-nav {
+        display        : flex;
+        flex-wrap     : wrap;
+        gap           : 8px;
+    }
+    
+    .dest-sidebar-link {
+        flex        : 1 1 auto;
+        justify-content: center;
+        padding     : 10px 12px;
+    }
+    
+    .dest-sidebar-link span {
+        display: none;
+    }
+    
+    .dest-sidebar-link i {
+        font-size: 1.2rem;
+    }
+    
+    .dest-quick-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .dest-activities-list,
+    .dest-transport-list,
+    .dest-accommodation-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .dest-seasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dest-action-buttons {
+        text-align: center;
+    }
+    
+    .dest-btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .dest-related-section {
+        padding: 30px 16px;
+    }
+    
+    .dest-related-section .container {
+        padding-left : 20px;
+        padding-right: 20px;
+    }
+    
+    .dest-related-header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Mobile - 576px - 767px */
+@media (max-width: 767px) {
+    .dest-detail-section-wrapper {
+        padding : 20px 16px;
+    }
+    
+    .dest-detail-section .container {
+        padding-left  : 20px;
+        padding-right: 20px;
+    }
+    
+    .dest-quick-info {
+        gap      : 16px;
+        padding  : 16px;
+    }
+    
+    .dest-panel-header h2 {
+        font-size: 1.4rem;
+    }
+    
+    .dest-seasons-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dest-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dest-action-buttons {
+        flex-direction: column;
+    }
+    
+    .dest-btn-primary,
+    .dest-btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Small Mobile - ≤575px */
+@media (max-width: 575px) {
+    .dest-detail-section-wrapper {
+        padding : 16px 12px;
+    }
+    
+    .dest-detail-section .container {
+        padding-left  : 16px;
+        padding-right : 16px;
+    }
+    
+    .dest-sidebar-link {
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+    
+    .dest-sidebar-cta-btn {
+        font-size: 0.85rem;
+        padding: 10px;
+    }
+    
+    .dest-sidebar-cta-btn i {
+        display: none;
+    }
+}
+
+/* Extra Small - ≤375px */
+@media (max-width: 375px) {
+    .dest-sidebar-header h4 span {
+        display: none;
+    }
+    
+    .dest-sidebar-header h4 i {
+        margin: 0 auto;
+    }
+}

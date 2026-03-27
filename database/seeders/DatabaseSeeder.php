@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             \Database\Seeders\DestinationsTableSeeder::class,
             \Database\Seeders\PackagesTableSeeder::class,
+            \Database\Seeders\HikingPageSettingsSeeder::class,
+            \Database\Seeders\HikingToursSeeder::class,
         ]);
     }
 }

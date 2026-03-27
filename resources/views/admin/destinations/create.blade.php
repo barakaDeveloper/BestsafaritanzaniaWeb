@@ -68,10 +68,11 @@
                         <div class="col-12">
                             <label class="form-label" for="excerpt">Short Excerpt</label>
                             <textarea class="form-control @error('excerpt') is-invalid @enderror"
-                                      id="excerpt" name="excerpt" rows="2"
+                                      id="excerpt" name="excerpt" rows="2" maxlength="500"
                                       placeholder="A brief one-line description shown in listings…">{{ old('excerpt') }}</textarea>
                             @error('excerpt') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                            <div class="form-text">Shown in destination cards and search results (max 500 chars).</div>
+                            <div class="form-text">Shown in destination cards and search results (<span id="excerptCount">0</span>/500 chars).</div>
+                            <div id="excerptError" class="text-danger" style="font-size: 0.875rem; display: none;">Character limit exceeded! Maximum 500 characters allowed.</div>
                         </div>
                         <div class="col-12">
                             <label class="form-label" for="description">Full Description <span class="text-danger">*</span></label>

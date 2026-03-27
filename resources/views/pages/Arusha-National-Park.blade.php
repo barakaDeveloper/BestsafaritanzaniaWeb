@@ -217,12 +217,12 @@
              <ul>
               <p>The best time to visit Arusha National Park is during the <strong>dry season (June to October)</strong>, when wildlife congregates around water sources, offering exceptional game viewing opportunities. The <strong>green season (November to May)</strong> is ideal for birdwatching and enjoying lush landscapes.</p>
                </li>          
-                   <li><span><i class="fas fa-sun"></i></span>
+                   <li><span><i class="fas fa-sun" style="color: white;"></i></span>
                    <strong>June – October:</strong>
                     <p>The dry season is perfect for spotting giraffes, zebras, buffalos, and colobus monkeys.</p>
                  </li>
                            
-              <li><span><i class="fas fa-paw"></i></span>
+              <li><span><i class="fas fa-paw" style="color: white;"></i></span>
                   <strong>November – May:</strong>
                 <p>The green season transforms the park into a birdwatcher’s paradise, with migratory birds and vibrant scenery.</p>
               </li>

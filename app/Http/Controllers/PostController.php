@@ -40,6 +40,29 @@ class PostController extends Controller
     }
 
     /**
+     * Display blog page with custom hero style.
+     */
+    public function blogPage(Request $request)
+    {
+        $query = Post::published()
+            ->with(['category', 'author'])
+            ->latest('published_at');
+        
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('content', 'like', "%{$search}%")
+                  ->orWhere('excerpt', 'like', "%{$search}%");
+            });
+        }
+        
+        $posts = $query->paginate(12);
+        
+        return view('pages.blog', compact('posts'));
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show($slug)

@@ -26,18 +26,20 @@
 
 @section('content')
 <!-- Hero Section -->
-<section class="hero-wrap-dest hero-wrap-2-dest destination-list-hero">
-    <div class="hero-wrap js-fullheight" style="background-image: url('{{ $post->featured_image ? asset('storage/' . $post->featured_image) : asset('images/bg_1.jpg') }}'); height: 350px;">
-        <div class="overlay"></div>
-        <div class="container">
-            <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
-                <div class="col-md-9 ftco-animate pb-5 text-center">
-                    <p class="breadcrumbs">
-                        <span class="mr-2"><a href="{{ url('/') }}">Home <i class="fa fa-chevron-right"></i></a></span>
-                        <span><a href="{{ route('blog.index') }}">Blog <i class="fa fa-chevron-right"></i></a></span>
-                    </p>
-                    <h1 class="bread">{{ $post->title }}</h1>
-                </div>
+@php $blogHeroImg = $post->featured_image ? asset('storage/' . $post->featured_image) : asset('images/bg_1.jpg'); @endphp
+<section class="page-hero-section" style="background-image: url('{{ $blogHeroImg }}');" role="banner" aria-label="{{ $post->title }} - Blog Post">
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-3">
+                        <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-white">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('blog.index') }}" class="text-white">Blog</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page">{{ Str::limit($post->title, 35) }}</li>
+                    </ol>
+                </nav>
+                <h1 class="page-hero-title">{{ $post->title }}</h1>
             </div>
         </div>
     </div>

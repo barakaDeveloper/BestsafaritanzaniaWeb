@@ -1,0 +1,1569 @@
+/* Hiking Pages Styles */
+
+.hiking-content-section {
+    background: #f0f0ee;
+    padding: 60px 0 80px;
+}
+
+.hiking-content-section .container {
+    max-width: 1320px;
+}
+
+/* Tour Type Tabs */
+.tour-type-tabs {
+    margin-bottom: 40px;
+}
+
+.tour-type-header-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    margin-bottom: 30px;
+}
+
+.tabs-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tabs-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.tabs-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+.tour-type-tabs .nav-pills {
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+.tour-type-tabs .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    color: #444;
+    background: #f5f5f5;
+    transition: all 0.3s ease;
+}
+
+.tour-type-tabs .nav-link i {
+    font-size: 16px;
+}
+
+.tour-type-tabs .nav-link:hover {
+    background: #e8f5e9;
+    color: #4a8a35;
+}
+
+.tour-type-tabs .nav-link.active {
+    background: linear-gradient(135deg, #63ab45 0%, #4a8a35 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(26, 26, 46, 0.3);
+}
+
+/* Hiking Card */
+.hiking-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.hiking-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.hiking-card .card-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.hiking-card .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.hiking-card:hover .card-image img {
+    transform: scale(1.1);
+}
+
+.hiking-card .card-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+.hiking-card .badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hiking-card .badge.group {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.hiking-card .badge.private {
+    background: #fce4ec;
+    color: #c2185b;
+}
+
+.hiking-card .badge.featured {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.hiking-card .card-content {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.hiking-card .card-meta {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #666;
+}
+
+.hiking-card .card-meta i {
+    color: #63ab45;
+    margin-right: 4px;
+}
+
+.hiking-card .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.hiking-card .card-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+}
+
+.hiking-card .card-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.hiking-card .highlight-tag {
+    padding: 4px 10px;
+    background: #f5f5f5;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #666;
+}
+
+.hiking-card .card-pricing {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+
+.hiking-card .price-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.hiking-card .price-label {
+    font-size: 13px;
+    color: #666;
+}
+
+.hiking-card .price-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #63ab45;
+}
+
+/* Why Climb Section */
+.why-climb-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+
+.why-climb-section .section-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.why-climb-section .section-header p {
+    color: #666;
+}
+
+.feature-box {
+    text-align: center;
+    padding: 24px;
+}
+
+.feature-box .feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.feature-box .feature-icon i {
+    font-size: 28px;
+    color: #4a8a35;
+}
+
+.feature-box h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.feature-box p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+/* Best Time Section */
+.best-time-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+
+.best-time-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.season-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-left: 4px solid #63ab45;
+}
+
+.season-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.season-card h4 i {
+    color: #63ab45;
+}
+
+.season-card p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* Difficulty Section */
+.difficulty-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+
+.difficulty-section .section-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.difficulty-card {
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.difficulty-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.difficulty-card.easy::before {
+    background: linear-gradient(90deg, #4caf50, #4a8a35);
+}
+
+.difficulty-card.moderate::before {
+    background: linear-gradient(90deg, #ff9800, #ffc107);
+}
+
+.difficulty-card.hard::before {
+    background: linear-gradient(90deg, #f44336, #e91e63);
+}
+
+.difficulty-card .difficulty-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.difficulty-card.easy .difficulty-badge {
+    background: #e8f5e9;
+    color: #4a8a35;
+}
+
+.difficulty-card.moderate .difficulty-badge {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.difficulty-card.hard .difficulty-badge {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.difficulty-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.difficulty-card p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 20px;
+    padding: 60px;
+    color: #fff;
+}
+
+.cta-section .cta-content h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.cta-section .cta-content p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.cta-section .cta-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cta-section .btn-primary,
+.cta-section .btn-green {
+    background: #63ab45;
+    color: #fff;
+    border: none;
+    padding: 16px 40px;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.cta-section .btn-primary:hover,
+.cta-section .btn-green:hover {
+    background: #4a8a35;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 171, 69, 0.4);
+    color: #fff;
+}
+
+.cta-section .btn-outline-primary,
+.cta-section .btn-outline-white {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 14px 38px;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.cta-section .btn-outline-primary:hover,
+.cta-section .btn-outline-white:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Default Buttons - Styled consistently with website buttons */
+.btn-default,
+.btn-primary,
+.btn-green {
+    background: linear-gradient(135deg, #63ab45 0%, #63ab45 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(99, 171, 69, 0.3);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-default:hover,
+.btn-primary:hover,
+.btn-green:hover {
+    background: linear-gradient(135deg, #63ab45 0%, #63ab45 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 171, 69, 0.4);
+    color: #fff;
+}
+
+.btn-default-outline,
+.btn-outline-primary {
+    background: transparent;
+    color: #63ab45;
+    border: 2px solid #63ab45;
+    padding: 10px 26px;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-default-outline:hover,
+.btn-outline-primary:hover {
+    background: #63ab45;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 171, 69, 0.3);
+}
+
+.btn-lg {
+    padding: 16px 36px;
+    font-size: 16px;
+}
+
+.btn-sm {
+    padding: 8px 20px;
+    font-size: 13px;
+}
+
+/* Tour Detail Page */
+.tour-hero-section {
+    position: relative;
+    min-height: 550px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px 0;
+}
+
+.tour-hero-section .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%),
+                linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 40%, transparent 70%);
+}
+
+.tour-hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.tour-hero-section .hero-content {
+    color: #fff;
+}
+
+.tour-hero-section .breadcrumb {
+    margin-bottom: 16px;
+}
+
+.tour-hero-section .breadcrumb-item a {
+    color: rgba(255,255,255,0.8);
+}
+
+.tour-hero-section .breadcrumb-item.active {
+    color: #fff;
+}
+
+.tour-hero-section h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.tour-hero-section .subtitle {
+    font-size: 20px;
+    opacity: 0.95;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.tour-hero-section .hero-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 15px;
+    color: #fff;
+}
+
+.tour-hero-section .hero-meta i {
+    margin-right: 6px;
+    color: #4a8a35;
+}
+
+/* Quick Info Bar */
+.quick-info-bar {
+    background: #2d5a27;
+    padding: 24px 0;
+    color: #fff;
+}
+
+.quick-info-bar .quick-stats {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.quick-info-bar .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quick-info-bar .stat i {
+    color: #4a8a35;
+}
+
+/* Tour Detail Section */
+.tour-detail-section {
+    background: #f0f0ee;
+    padding: 60px 0;
+}
+
+.tour-detail-section .container {
+    max-width: 1320px;
+}
+
+.content-block {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.content-block h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+.content-block p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.overview-block .row {
+    margin-top: 16px;
+}
+
+.overview-block img {
+    width: 100%;
+    max-width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .overview-block .col-md-5 {
+        margin-top: 20px;
+    }
+}
+
+.highlights-list {
+    list-style: none;
+    padding: 0;
+}
+
+.highlights-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.highlights-list li:last-child {
+    border-bottom: none;
+}
+
+.highlights-list li i {
+    color: #63ab45;
+    margin-top: 4px;
+}
+
+/* Itinerary Timeline */
+.itinerary-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.itinerary-timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e0e0e0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #63ab45;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #63ab45;
+}
+
+.timeline-day {
+    font-weight: 700;
+    color: #63ab45;
+    margin-bottom: 8px;
+}
+
+.timeline-content {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.timeline-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.timeline-content p {
+    font-size: 14px;
+    margin-bottom: 14px;
+    text-align: left;
+    line-height: 1.7;
+    color: #444;
+}
+
+.timeline-meals {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.meal-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: #e8f5e9;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #4a8a35;
+}
+
+.timeline-altitude {
+    font-size: 13px;
+    color: #666;
+    margin-top: 8px;
+}
+
+/* Includes Grid */
+.includes-grid, .excludes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.include-item, .exclude-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.include-item i {
+    color: #63ab45;
+}
+
+.exclude-item i {
+    color: #dc3545;
+}
+
+@media (max-width: 768px) {
+    .includes-grid, .excludes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .include-item, .exclude-item {
+        justify-content: flex-start;
+    }
+}
+
+/* Pricing Card */
+.pricing-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.pricing-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.pricing-options {
+    margin-bottom: 24px;
+}
+
+.price-option {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+}
+
+.price-option .option-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.price-option .option-type {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.price-option .option-type i {
+    color: #63ab45;
+    margin-right: 6px;
+}
+
+.price-option .option-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #63ab45;
+}
+
+.price-option .option-note {
+    font-size: 12px;
+    color: #666;
+}
+
+.price-includes {
+    margin-bottom: 20px;
+}
+
+.price-includes h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.price-includes ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.price-includes li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-includes li::before {
+    content: '✓';
+    color: #63ab45;
+}
+
+/* Quick Facts */
+.quick-facts-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.quick-facts-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.fact-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.fact-item:last-child {
+    border-bottom: none;
+}
+
+.fact-label {
+    color: #666;
+    font-size: 14px;
+}
+
+.fact-value {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 14px;
+}
+
+/* Related Tours */
+.related-tours h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #1a1a1a;
+}
+
+.related-tour-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.related-tour-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.related-tour-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.related-tour-card:hover img {
+    transform: scale(1.05);
+}
+
+.related-tour-card .related-content {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.related-tour-card .card-badges {
+    margin-bottom: 12px;
+}
+
+.related-tour-card .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.related-tour-card .badge.days {
+    background: #e8f5e9;
+    color: #4a8a35;
+}
+
+.related-tour-card .badge.difficulty {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.related-tour-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.related-tour-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.related-tour-card .card-footer {
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    margin-top: auto;
+}
+
+.related-tour-card a {
+    color: #63ab45;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.related-tour-card a:hover {
+    gap: 10px;
+    color: #63ab45;
+}
+}
+
+/* Collapsible Itinerary */
+.timeline-item.expanded .timeline-toggle i {
+    transform: rotate(180deg);
+}
+
+.timeline-item .timeline-header {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.timeline-item .timeline-header:hover {
+    background: #e8f5e9;
+}
+
+.timeline-item .timeline-day {
+    background: #63ab45;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.timeline-item .timeline-title {
+    flex: 1;
+    font-weight: 600;
+    color: #1a1a1a;
+    min-width: 50%;
+}
+
+.timeline-item .timeline-toggle {
+    color: #63ab45;
+    transition: transform 0.3s ease;
+}
+
+.timeline-item .timeline-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding: 0 20px;
+}
+
+.timeline-item.expanded .timeline-content {
+    max-height: 2000px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    margin-top: -12px;
+    border: 1px solid #e9ecef;
+    border-top: none;
+}
+
+/* Mobile Responsive Timeline */
+@media (max-width: 768px) {
+    .timeline-timeline,
+    .itinerary-timeline {
+        padding-left: 0 !important;
+    }
+    
+    .timeline-item {
+        margin-bottom: 20px;
+        padding-left: 0;
+    }
+    
+    .timeline-item::before {
+        display: none;
+    }
+    
+    .timeline-item .timeline-header {
+        padding: 14px 16px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .timeline-item .timeline-day {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .timeline-item .timeline-title {
+        font-size: 0.95rem;
+        flex: 1;
+        min-width: 50%;
+    }
+    
+    .timeline-item .timeline-content {
+        padding: 16px;
+    }
+    
+    .timeline-item .timeline-content p {
+        text-align: left !important;
+        margin-bottom: 12px;
+        word-wrap: break-word;
+    }
+    
+    .timeline-item .timeline-content .day-location {
+        text-align: left !important;
+    }
+    
+    .timeline-item .timeline-content .detail-item {
+        text-align: left !important;
+    }
+    
+    .timeline-item .timeline-content .timeline-wildlife h6 {
+        text-align: left !important;
+    }
+    
+    .timeline-item .timeline-content .timeline-image img {
+        width: 100%;
+        max-height: 250px;
+        object-fit: cover;
+    }
+    
+    .timeline-item .timeline-content .timeline-meals {
+        justify-content: flex-start;
+    }
+    
+    .timeline-item .timeline-content .timeline-altitude {
+        text-align: left;
+    }
+    
+    .timeline-wildlife .wildlife-tags {
+        justify-content: flex-start;
+    }
+    
+    /* Mobile Booking Progress Block - Card Style */
+    .booking-progress-block {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .booking-progress-block .progress-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+    }
+    
+    .booking-progress-block .progress-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .booking-progress-block .next-date {
+        font-size: 0.8rem;
+        padding: 5px 12px;
+    }
+    
+    .booking-progress-block .spots-info {
+        flex-direction: row;
+        gap: 24px;
+        margin-bottom: 20px;
+        padding: 20px 16px;
+    }
+    
+    .booking-progress-block .spots-count {
+        font-size: 1.5rem;
+    }
+    
+    .booking-progress-block .spots-label {
+        font-size: 0.75rem;
+    }
+    
+    .booking-progress-block .progress-bar-container {
+        margin-bottom: 20px;
+    }
+    
+    .booking-progress-block .countdown-info {
+        font-size: 0.8rem;
+        margin-bottom: 20px;
+        padding: 14px;
+    }
+    
+    .booking-progress-block .btn-green {
+        padding: 16px 24px;
+        font-size: 1rem;
+    }
+}
+    
+    .timeline-item .timeline-content {
+        padding: 16px;
+    }
+    
+    .timeline-item .timeline-content p {
+        text-align: left;
+        margin-bottom: 12px;
+    }
+    
+    .timeline-item .timeline-content .day-location {
+        text-align: left;
+    }
+    
+    .timeline-item .timeline-content .detail-item {
+        text-align: left;
+    }
+    
+    .timeline-item .timeline-content .timeline-wildlife h6 {
+        text-align: left;
+    }
+    
+    .timeline-item .timeline-content .timeline-image img {
+        width: 100%;
+        max-height: 250px;
+        object-fit: cover;
+    }
+    
+    .timeline-item .timeline-details {
+        text-align: left;
+    }
+    
+    .timeline-item .timeline-details .detail-item {
+        display: block;
+        text-align: left;
+    }
+    
+    .timeline-wildlife .wildlife-tags {
+        text-align: left;
+    }
+    
+    .timeline-wildlife .wildlife-tags .badge {
+        display: inline-block;
+        text-align: left;
+    }
+    
+    /* Packages specific styles in timeline */
+    .timeline-content .day-location {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .timeline-content .day-description p {
+        text-align: left;
+        line-height: 1.6;
+        word-wrap: break-word;
+    }
+    
+    .timeline-content .timeline-wildlife {
+        text-align: left;
+    }
+    
+    .timeline-content .timeline-details .detail-item {
+        text-align: left;
+        display: block;
+    }
+}
+
+/* Booking Progress Block - Card Style */
+.booking-progress-block {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    border: 2px solid #63ab45;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.booking-progress-block .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.booking-progress-block .progress-header h3 {
+    font-size: 1.1rem;
+    margin: 0;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.booking-progress-block .progress-header h3 i {
+    color: #63ab45;
+    margin-right: 8px;
+}
+
+.booking-progress-block .next-date {
+    background: linear-gradient(135deg, #63ab45 0%, #4a8a35 100%);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.booking-progress-block .spots-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.booking-progress-block .spots {
+    text-align: center;
+}
+
+.booking-progress-block .spots-count {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.booking-progress-block .spots.booked .spots-count {
+    color: #63ab45;
+}
+
+.booking-progress-block .spots-remaining .spots-count {
+    color: #e65100;
+}
+
+.booking-progress-block .spots-label {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.booking-progress-block .progress-bar-container {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.booking-progress-block .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #63ab45 0%, #4a8a35 100%);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.booking-progress-block .countdown-info {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.booking-progress-block .btn-green {
+    padding: 14px 24px;
+    font-size: 1rem;
+    width: 100%;
+    border-radius: 10px;
+}
+
+.booking-progress-block .countdown-info i {
+    color: #e65100;
+    margin-right: 6px;
+}
+
+/* Help Card */
+.help-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.help-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.help-card p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.help-card .help-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.help-card .help-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.help-card .help-item:hover {
+    background: #63ab45;
+    color: #fff;
+}
+
+.help-card .help-item i {
+    font-size: 1.1rem;
+}
+
+/* Intro Section */
+.intro-section .intro-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Quick Info Section */
+.quick-info-section .info-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    height: 100%;
+}
+
+.quick-info-section .info-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.quick-info-section .info-card h3 i {
+    color: #63ab45;
+    margin-right: 10px;
+}
+
+.quick-info-section .info-card p {
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* Includes Section */
+.includes-section .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.includes-section .include-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.includes-section .include-item i {
+    color: #63ab45;
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.includes-section .include-item span {
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Expert Section */
+.expert-section .expert-card {
+    background: linear-gradient(135deg, #1a4731 0%, #2d5a3d 100%);
+    border-radius: 20px;
+    padding: 40px;
+    color: #fff;
+}
+
+.expert-section .expert-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.expert-section .expert-content h3 i {
+    color: #4a8a35;
+    margin-right: 10px;
+}
+
+.expert-section .expert-content p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+.expert-section .expert-content .expert-name {
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.expert-section .expert-content .expert-name small {
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .tour-hero-section h1 {
+        font-size: 36px;
+    }
+    
+    .cta-section .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .tour-type-tabs {
+        padding: 20px;
+    }
+    
+    .tour-type-tabs .nav-pills {
+        flex-direction: column;
+    }
+    
+    .hiking-card .card-image {
+        height: 180px;
+    }
+    
+    .cta-section {
+        padding: 40px 20px;
+    }
+    
+    .tour-hero-section {
+        min-height: 400px;
+    }
+}

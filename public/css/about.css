@@ -1,0 +1,359 @@
+/*=============================================================================
+  BEST Safari Tanzania — about.css
+
+/* ============================================================
+   CONTAINER ALIGNMENT (matching home page)
+   ============================================================ */
+.intro-section .container,
+.why-choose-section .container,
+.our-story-section .container,
+.values-section .container,
+.partners-section .container {
+    max-width: 1500px;
+    padding-left: 60px;
+    padding-right: 60px;
+}
+
+/* Note: page-hero-section uses shared styles from common.css */
+
+/* Large Desktop (1920px+) */
+@media (max-width: 1919px) {
+    .intro-section .container,
+    .why-choose-section .container,
+    .our-story-section .container,
+    .values-section .container,
+    .partners-section .container {
+        max-width: 1280px;
+    }
+}
+
+/* Desktop (1200px - 1399px) */
+@media (max-width: 1399px) {
+    .intro-section .container,
+    .why-choose-section .container,
+    .our-story-section .container,
+    .values-section .container,
+    .partners-section .container {
+        max-width: 1140px;
+    }
+}
+
+/* Tablet Landscape (992px - 1199px) */
+@media (max-width: 1199px) {
+    .intro-section .container,
+    .why-choose-section .container,
+    .our-story-section .container,
+    .values-section .container,
+    .partners-section .container {
+        max-width: 960px;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) {
+    .intro-section .container,
+    .why-choose-section .container,
+    .our-story-section .container,
+    .values-section .container,
+    .partners-section .container {
+        max-width: 720px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+/* Mobile (767px and below) */
+@media (max-width: 767px) {
+    .intro-section .container,
+    .why-choose-section .container,
+    .our-story-section .container,
+    .values-section .container,
+    .partners-section .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* ============================================================
+   HERO SECTION - Uses shared .page-hero-section from common.css
+   ============================================================ */
+
+
+/* ============================================================
+   INTRO SECTION
+   ============================================================ */
+.intro-section {
+    background-color: var(--brand-white);
+}
+
+.intro-section .section-heading .sub-title {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 18px;
+    background: rgba(99, 171, 69, 0.1);
+    border-radius: var(--radius-sm);
+    color: var(--brand-green);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.intro-section .section-title {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--brand-dark);
+}
+
+
+/* ============================================================
+   WHY CHOOSE US - FEATURE CARDS
+   ============================================================ */
+.why-choose-section {
+    background-color: var(--brand-light-bg);
+}
+
+.feature-card {
+    background: var(--brand-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-med);
+}
+
+.feature-card .card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.feature-card .card-content {
+    padding: 28px 24px;
+}
+
+.feature-card .card-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--brand-dark);
+    margin-bottom: 12px;
+}
+
+.feature-card .card-text {
+    font-size: 15px;
+    color: var(--brand-gray);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   OUR STORY SECTION
+   ============================================================ */
+.our-story-section {
+    background-color: var(--brand-white);
+}
+
+.story-content .story-stats {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+}
+
+.story-content .story-stats li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: rgba(99, 171, 69, 0.08);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--brand-green);
+}
+
+.story-content .story-stats .stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--brand-green);
+    margin-right: 12px;
+    min-width: 70px;
+}
+
+.story-content .story-stats .stat-label {
+    font-size: 15px;
+    color: var(--brand-dark);
+}
+
+.story-image {
+    height: 350px;
+    border-radius: var(--radius-lg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: var(--shadow-soft);
+}
+
+
+/* ============================================================
+   VALUES CARDS SECTION
+   ============================================================ */
+.values-section {
+    background-color: var(--brand-light-bg);
+}
+
+.value-card {
+    background: var(--brand-white);
+    border-radius: var(--radius-lg);
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(4, 149, 65, 0.15);
+}
+
+.value-card .value-card-body {
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.value-card .value-icon {
+    font-size: 36px;
+}
+
+.value-card .value-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--brand-dark);
+}
+
+.value-card .value-text {
+    font-size: 15px;
+    color: var(--brand-gray);
+    line-height: 1.6;
+}
+
+.value-card .value-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.value-card .value-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--brand-gray);
+    line-height: 1.5;
+}
+
+.value-card .value-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--brand-green);
+    font-weight: 700;
+}
+
+.value-card .value-quote {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--brand-green-deep);
+    padding-top: 16px;
+    border-top: 1px solid rgba(99, 171, 69, 0.2);
+}
+
+
+/* ============================================================
+   PARTNERS SECTION
+   ============================================================ */
+.partners-section {
+    background-color: var(--brand-white);
+    padding: 60px 0;
+}
+
+.partners-section .partner-logo {
+    max-height: 80px;
+    max-width: 180px;
+    opacity: 0.85;
+    transition: var(--transition);
+    filter: grayscale(20%);
+}
+
+.partners-section .partner-logo:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 991px) {
+    .intro-section .section-title {
+        font-size: 32px;
+    }
+    
+    .feature-card .card-image {
+        height: 180px;
+    }
+    
+    .story-image {
+        height: 280px;
+    }
+    
+    .value-card .value-card-body {
+        padding: 24px 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .intro-section .section-title {
+        font-size: 26px;
+    }
+    
+    .story-content .story-stats .stat-number {
+        font-size: 20px;
+        min-width: 60px;
+    }
+    
+    .story-content .story-stats .stat-label {
+        font-size: 13px;
+    }
+    
+    .story-image {
+        height: 220px;
+    }
+    
+    .partners-section .partner-logo {
+        max-height: 60px;
+        max-width: 140px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .feature-card .card-title {
+        font-size: 18px;
+    }
+    
+    .value-card .value-title {
+        font-size: 18px;
+    }
+}

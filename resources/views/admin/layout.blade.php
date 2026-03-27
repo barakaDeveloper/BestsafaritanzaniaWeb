@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="{{ asset('css/admin-forms.css') }}">
     <style>
         :root {
             --primary:       #1a7a3c;
@@ -1122,6 +1123,22 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.hiking')) active @endif"
+                       href="{{ route('admin.hiking.index') }}">
+                        <i class="bi bi-signpost-2"></i>
+                        <span>Hiking Tours</span>
+                        <span class="nav-badge">{{ \App\Models\HikingTour::count() }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.enquiries')) active @endif"
+                       href="{{ route('admin.enquiries.index') }}">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>Enquiries</span>
+                        <span class="nav-badge">{{ \App\Models\Enquiry::where('status', 'pending')->count() }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.posts')) active @endif"
                        href="{{ route('admin.posts.index') }}">
                         <i class="bi bi-file-richtext-fill"></i>
@@ -1422,5 +1439,42 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
 @yield('scripts')
+<script>
+// Character count validation for excerpt field
+document.addEventListener('DOMContentLoaded', function() {
+    var excerptField = document.getElementById('excerpt');
+    if (excerptField) {
+        var countDisplay = document.getElementById('excerptCount');
+        var errorDisplay = document.getElementById('excerptError');
+        var maxLength = 500;
+        
+        function updateCount() {
+            var currentLength = excerptField.value.length;
+            if (countDisplay) {
+                countDisplay.textContent = currentLength;
+            }
+            
+            if (currentLength > maxLength) {
+                excerptField.style.borderColor = '#dc3545';
+                excerptField.style.borderWidth = '2px';
+                excerptField.style.borderStyle = 'solid';
+                if (errorDisplay) {
+                    errorDisplay.style.display = 'block';
+                }
+            } else {
+                excerptField.style.borderColor = '';
+                excerptField.style.borderWidth = '';
+                excerptField.style.borderStyle = '';
+                if (errorDisplay) {
+                    errorDisplay.style.display = 'none';
+                }
+            }
+        }
+        
+        excerptField.addEventListener('input', updateCount);
+        updateCount(); // Run on load
+    }
+});
+</script>
 </body>
 </html>

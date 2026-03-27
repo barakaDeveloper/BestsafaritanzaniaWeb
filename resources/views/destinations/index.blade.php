@@ -1,380 +1,213 @@
 @extends('layouts.app')
 
-<?php
-/** @var \Illuminate\Pagination\LengthAwarePaginator $destinations */
-/** @var \Illuminate\Database\Eloquent\Collection $categories */
-/** @var \App\Models\Category|null $category */
-?>
-
-@section('title', isset($category) ? $category->name . ' in Tanzania | BEST Safari Tanzania' : 'Tanzania Safari Destinations | BEST Safari Tanzania')
-
-@section('meta_description', isset($category) ? 'Explore ' . $category->name . ' and discover the best safari destinations in Tanzania. Book your adventure with BEST Safari Tanzania.' : 'Explore all amazing destinations in Tanzania - from Serengeti National Park to Zanzibar beaches. Book your safari adventure today with BEST Safari Tanzania!')
-
-@section('meta_keywords', isset($category) ? strtolower($category->name) . ', Tanzania safari, wildlife safari' : 'Tanzania destinations, Serengeti, Ngorongoro, Tarangire, safari, wildlife, beaches')
+@section('title', 'Tanzania Safari Destinations | BEST Safari Tanzania')
+@section('meta_description', 'Explore all amazing destinations in Tanzania — from the Serengeti to Zanzibar beaches. Book your safari adventure with BEST Safari Tanzania.')
+@section('meta_keywords', 'Tanzania destinations, Serengeti, Ngorongoro, Tarangire, safari, wildlife, Zanzibar')
 
 @section('meta')
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ isset($category) ? $category->name . ' in Tanzania' : 'All Destinations in Tanzania' }}">
-    <meta property="og:description" content="Explore all amazing destinations in Tanzania - from Serengeti National Park to Zanzibar beaches.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <link rel="canonical" href="{{ url()->current() }}" />
+    <meta property="og:type"        content="website">
+    <meta property="og:title"       content="All Destinations in Tanzania | BEST Safari Tanzania">
+    <meta property="og:description" content="Explore all amazing destinations in Tanzania — from Serengeti National Park to Zanzibar beaches.">
+    <meta property="og:url"         content="{{ url()->current() }}">
+    <meta property="og:image"       content="{{ asset('images/bg_1.jpg') }}">
+    <meta name="twitter:card"       content="summary_large_image">
+    <link rel="canonical"           href="{{ url()->current() }}" />
 @endsection
 
 @section('content')
-<!-- Hero Section -->
-<section class="hero-wrap-dest hero-wrap-2-dest destination-list-hero" style="background-image: url('{{ asset('images/bg_1.jpg') }}'); height: 418px;">
-    <div class="overlay"></div>
+
+{{-- ═══════════════════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════════════════ --}}
+@php $heroImg = asset('images/Destinations/Serengeti_sunset-bg.jpg'); @endphp
+<section class="page-hero-section" style="background-image: url('{{ $heroImg }}');">
+    <div class="page-hero-overlay"></div>
     <div class="container">
-        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
-            <div class="col-md-9 ftco-animate pb-5 text-center">
-                <p class="breadcrumbs">
-                    <span class="mr-2"><a href="{{ url('/') }}">Home <i class="fa fa-chevron-right"></i></a></span>
-                    <span>Destinations<i class="fa fa-chevron-right"></i></span>
-                </p>
-                <h1 class="bread">Destinations To Visit In Tanzania</h1>
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-3">
+                        <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-white">Home</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page">Destinations</li>
+                    </ol>
+                </nav>
+                <h1 class="page-hero-title">Destinations To Visit In Tanzania</h1>
+                <p class="page-hero-subtitle">Explore the Best of Tanzania's Natural Wonders</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Filter Section -->
-<div class="ftco-section ftco-animate">
-    <h3 class="text-center mb-0 pt-4 font-weight-bold filter-header">Filter Destinations category</h3>
-    <div class="filter-destinations">
-        <div class="dest-links">
-            <a href="{{ route('destinations.index') }}" class="@if(!isset($category)) Active @endif">All Destinations</a>
-            @foreach($categories as $cat)
-                <a href="{{ route('destinations.category', $cat->slug) }}" class="@if(isset($category) && $category->id === $cat->id) Active @endif">
-                    {{ $cat->name }}
-                </a>
-            @endforeach
-        </div>
-    </div>
 
-    <!-- Destinations Grid -->
-    <section class="ftco-section ftco-animate">
-        <div class="container">
+{{-- ═══════════════════════════════════════════════════════
+     DESTINATIONS SECTION
+══════════════════════════════════════════════════════ --}}
+<section class="shared-section-wrapper">
+    <section class="shared-section pt-4 pb-4">
+        <div class="shared-container">
+
+            {{-- Section Header with Filter - White Card --}}
+            <div class="section-header mb-4" style="background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <div class="section-header-top">
+                    <div class="section-results-info">
+                        <h2 class="section-heading">
+                            @if(isset($category))
+                                {{ $category->name }} Destinations
+                            @else
+                                All Destinations
+                            @endif
+                        </h2>
+                        <p class="section-results-count border px-3 border-gray-300 rounded bg-gray-100">
+                            <span class="section-count-number">{{ $destinations->total() }}</span>
+                            {{ $destinations->total() == 1 ? 'Destination' : 'Destinations' }} Found
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Category Filter Tabs --}}
+                <div class="filter-tabs">
+                    <a href="{{ route('destinations.index') }}" 
+                       class="filter-tab @if(!isset($category)) active @endif">
+                        <i class="fas fa-globe-africa"></i>
+                        <span>All</span>
+                        <span class="filter-count">{{ $destinations->total() }}</span>
+                    </a>
+                    @foreach($categories as $cat)
+                        @if($cat->destinations_count > 0)
+                            <a href="{{ route('destinations.category', $cat->slug) }}" 
+                               class="filter-tab @if(isset($category) && $category->id === $cat->id) active @endif">
+                                <i class="{{ $cat->icon ?? 'fas fa-map-marker-alt' }}"></i>
+                                <span>{{ $cat->name }}</span>
+                                <span class="filter-count">{{ $cat->destinations_count }}</span>
+                            </a>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- Destinations Grid - Body Background --}}
             @if($destinations->count() > 0)
-                <div class="row" id="tour-container">
+
+                <div class="row card-grid">
                     @foreach($destinations as $destination)
-                        <div class="col-md-4 page1">
-                            <div class="project-wrap">
-                                <a href="{{ route('destinations.show', $destination->slug) }}" class="img" style="background-image: url('{{ $destination->image ? asset('storage/' . $destination->image) : asset('images/bg_1.jpg') }}');">
+                        <div class="col-lg-4 col-md-6 card-grid-col">
+
+                            <article class="card-item">
+                                @php $destImg = $destination->image ? asset('storage/' . $destination->image) : asset('images/bg_1.jpg'); @endphp
+                                <a href="{{ route('destinations.show', $destination->slug) }}"
+                                   class="card-image"
+                                   style="background-image: url('{{ $destImg }}'); background-size: cover; background-position: center;"
+                                   aria-label="{{ $destination->name }}">
+                                    @if($destination->featured)
+                                        <span class="card-badge featured">
+                                            <i class="fas fa-star"></i> Featured
+                                        </span>
+                                    @endif
                                 </a>
-                                <div class="text p-4">
-                                    <h3>
+
+                                <div class="card-body">
+                                    <h3 class="card-title">
                                         <a href="{{ route('destinations.show', $destination->slug) }}">
                                             {{ $destination->name }}
-                                            @if($destination->excerpt)
-                                                <span class="destination-tag">| {{ \Illuminate\Support\Str::words($destination->excerpt, 3, '') }}</span>
-                                            @endif
                                         </a>
                                     </h3>
-                                    <p class="location">
-                                        <span class="fa fa-map-marker-alt"></span> 
+
+                                    <p class="card-location">
+                                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                                         {{ $destination->location ?? 'Tanzania' }}
                                     </p>
-                                    <p>{{ \Illuminate\Support\Str::limit($destination->overview ?? 'Discover this amazing destination in Tanzania', 120) }}</p>
-                                    <ul>
-                                        @if($destination->camping_available)
-                                        <li><span><i class="fas fa-campground"></i></span>Camping Available</li>
-                                        @endif
-                                        @if($destination->lodges_available)
-                                        <li><span><i class="fas fa-hotel"></i></span>Lodges Available</li>
-                                        @endif
-                                    </ul>
-                                    <a href="{{ route('destinations.show', $destination->slug) }}" class="read-more">Read More</a>
+
+                                    <p class="card-excerpt">
+                                        {{ \Illuminate\Support\Str::limit(
+                                            $destination->overview ?? $destination->excerpt ?? 'Discover this amazing destination in Tanzania.',
+                                            110
+                                        ) }}
+                                    </p>
+
+                                    @if($destination->camping_available || $destination->lodges_available || $destination->price_min)
+                                        <div class="card-features">
+                                            @if($destination->camping_available)
+                                                <span class="card-feature">
+                                                    <i class="fas fa-campground" aria-hidden="true"></i> Camping
+                                                </span>
+                                            @endif
+                                            @if($destination->lodges_available)
+                                                <span class="card-feature">
+                                                    <i class="fas fa-hotel" aria-hidden="true"></i> Lodges
+                                                </span>
+                                            @endif
+                                            @if($destination->price_min)
+                                                <span class="card-feature" style="background: #fff5f0; color: #d95c2a; border-color: rgba(217, 92, 42, 0.2);">
+                                                    From ${{ number_format($destination->price_min) }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                    @endif
+
+                                    <a href="{{ route('destinations.show', $destination->slug) }}"
+                                       class="card-btn">
+                                        Explore <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
                                 </div>
-                            </div>
+                            </article>
+
                         </div>
                     @endforeach
                 </div>
 
-                <!-- Pagination -->
+                {{-- Pagination --}}
                 @if($destinations->hasPages())
-                    <section>
-                        <div class="row">
-                            <div class="col text-center">
-                                <div class="dest-nav-block">
-                                    {{ $destinations->links('pagination::bootstrap-4') }}
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                @endif
-            @else
-                <div class="row">
-                    <div class="col-12 text-center py-5">
-                        <i class="fas fa-map-marked-alt fa-4x text-muted mb-3"></i>
-                        <h4>No Destinations Available</h4>
-                        <p class="text-muted">We're adding new destinations soon. Please check back later!</p>
-                        <a href="{{ url('/') }}" class="btn btn-primary mt-3">Back to Home</a>
+                    <div class="section-pagination">
+                        {{ $destinations->links('pagination::bootstrap-4') }}
                     </div>
+                @endif
+
+            @else
+                <div class="empty-state">
+                    <i class="fas fa-map-marked-alt empty-state__icon" aria-hidden="true"></i>
+                    <h3 class="empty-state__title">No Destinations Found</h3>
+                    <p class="empty-state__text">
+                        @if(isset($category))
+                            No destinations available in this category yet. Check back soon or explore all destinations.
+                        @else
+                            We're adding new destinations soon. Please check back later!
+                        @endif
+                    </p>
+                    <a href="{{ route('destinations.index') }}" class="empty-state__btn">
+                        View All Destinations
+                    </a>
                 </div>
             @endif
+
         </div>
     </section>
+</section>
 
-    <!-- CTA Section -->
-    <section class="ftco-intro ftco-section ftco-no-pt mt-4" id="footer">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-12 text-center">
-                    <div class="img" style="background-image: url({{ asset('images/bg_2.jpg') }});">
-                        <div class="overlay"></div>
-                        <h2>We Are BEST Safari Tanzania</h2>
-                        <p class="text text-white">We can manage your dream to Experience the wonders of Tanzania</p>
-                        <p class="mb-0"><a href="{{ url('/contact') }}" class="btn btn-primary px-4 py-3">Ask For A Quote</a></p>
-                    </div>
-                </div>
-            </div>
+
+{{--
+═══════════════════════════════════════════════════════
+     CALL-TO-ACTION SECTION
+══════════════════════════════════════════════════════ 
+--}}
+
+@php $ctaImg = asset('images/bg_2.jpg'); @endphp
+<section class="cta-wrapper">
+    <div class="cta-inner">
+        <div class="cta-photo" style="background-image: url('{{ $ctaImg }}');">
+            <div class="cta-photo__overlay"></div>
         </div>
-    </section>
-</div>
+        <div class="cta-content">
+            <span class="cta-content__badge">Plan Your Safari</span>
+            <h2 class="cta-content__title">Ready for Your Adventure?</h2>
+            <p class="cta-content__text">
+                Let us craft the perfect Tanzania experience — wildlife, culture, and pristine beaches await.
+            </p>
+            <a href="{{ url('/contact') }}" class="cta-content__btn">
+                <span>Get a Free Quote</span>
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</section>
 
-<style>
-/* Filter Destinations */
-.filter-header {
-    font-size: 18px;
-    color: #333;
-}
-
-.filter-destinations {
-    padding: 20px 0;
-    margin-bottom: 20px;
-}
-
-.filter-destinations .dest-links {
-    text-align: center;
-}
-
-.filter-destinations .dest-links a {
-    display: inline-block;
-    padding: 10px 20px;
-    margin: 5px;
-    background: #f8f9fa;
-    color: #333;
-    text-decoration: none;
-    border-radius: 25px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
-}
-
-.filter-destinations .dest-links a:hover,
-.filter-destinations .dest-links a.Active {
-    background: #1da853;
-    color: white;
-    border-color: #1da853;
-}
-
-/* Project Wrap - Card Style from Static Site */
-.project-wrap {
-    background: #fff;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    margin-bottom: 30px;
-    transition: all 0.3s ease;
-}
-
-.project-wrap:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(29, 168, 83, 0.2);
-}
-
-.project-wrap .img {
-    display: block;
-    height: 220px;
-    background-size: cover;
-    background-position: center center;
-    position: relative;
-    transition: all 0.3s ease;
-}
-
-.project-wrap:hover .img {
-    transform: scale(1.02);
-}
-
-.project-wrap .text {
-    position: relative;
-}
-
-.project-wrap .text h3 {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    line-height: 1.4;
-}
-
-.project-wrap .text h3 a {
-    color: #333;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.project-wrap .text h3 a:hover {
-    color: #1da853;
-}
-
-.project-wrap .text .destination-tag {
-    font-size: 14px;
-    font-weight: 500;
-    color: #666;
-}
-
-.project-wrap .text .location {
-    color: #1da853;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.project-wrap .text .location span {
-    margin-right: 5px;
-}
-
-.project-wrap .text p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-
-.project-wrap .text ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 15px 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.project-wrap .text ul li {
-    font-size: 13px;
-    color: #555;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.project-wrap .text ul li span i {
-    color: #1da853;
-    font-size: 14px;
-}
-
-.project-wrap .text .read-more {
-    display: inline-block;
-    color: #1da853;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 15px;
-    transition: all 0.3s ease;
-}
-
-.project-wrap .text .read-more:hover {
-    color: #157a3c;
-    text-decoration: underline;
-}
-
-/* CTA Section */
-.ftco-intro .img {
-    background-size: cover;
-    background-position: center;
-    padding: 80px 20px;
-    border-radius: 8px;
-    position: relative;
-}
-
-.ftco-intro .img .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(29, 168, 83, 0.85);
-    border-radius: 8px;
-}
-
-.ftco-intro .img h2,
-.ftco-intro .img p {
-    position: relative;
-    z-index: 1;
-    color: white;
-}
-
-.ftco-intro .img h2 {
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-
-.ftco-intro .img .btn-primary {
-    background: white;
-    color: #1da853;
-    border: none;
-    font-weight: 600;
-}
-
-.ftco-intro .img .btn-primary:hover {
-    background: #f0f0f0;
-}
-
-/* Pagination */
-.dest-nav-block {
-    margin-top: 30px;
-}
-
-.dest-nav-block .pagination {
-    justify-content: center;
-    gap: 8px;
-}
-
-.dest-nav-block .pagination .page-link {
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #1da853;
-    color: #1da853;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.dest-nav-block .pagination .page-link:hover {
-    background: #1da853;
-    color: white;
-}
-
-.dest-nav-block .pagination .page-item.active .page-link {
-    background: #1da853;
-    border-color: #1da853;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .project-wrap .img {
-        height: 180px;
-    }
-    
-    .project-wrap .text h3 {
-        font-size: 16px;
-    }
-    
-    .filter-destinations .dest-links a {
-        padding: 8px 15px;
-        font-size: 13px;
-        margin: 3px;
-    }
-    
-    .ftco-intro .img {
-        padding: 50px 15px;
-    }
-    
-    .ftco-intro .img h2 {
-        font-size: 24px;
-    }
-}
-</style>
 @endsection

@@ -1,0 +1,475 @@
+/* ===================== Frontend Forms Styling ===================== */
+
+/* Form Container */
+.form-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Styled Form */
+.styled-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.styled-form .form-group {
+    margin-bottom: 0;
+}
+
+/* Form Group Base */
+.styled-form .form-group {
+    flex: 1 1 100%;
+}
+
+.styled-form .form-group.third-width {
+    flex: 1 1 calc(33.333% - 14px);
+    min-width: 200px;
+}
+
+.styled-form .form-group.half-width {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 250px;
+}
+
+.styled-form .form-group.full-width {
+    flex: 1 1 100%;
+}
+
+/* Labels */
+.styled-form label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+.styled-form label::after {
+    content: '';
+}
+
+/* Input Fields */
+.styled-form input[type="text"],
+.styled-form input[type="email"],
+.styled-form input[type="tel"],
+.styled-form input[type="date"],
+.styled-form input[type="number"],
+.styled-form textarea,
+.styled-form select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    color: #334155;
+    background: #fff;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.styled-form input:focus,
+.styled-form textarea:focus,
+.styled-form select:focus {
+    outline: none;
+    border-color: #049541;
+    box-shadow: 0 0 0 4px rgba(4, 149, 65, 0.1);
+}
+
+.styled-form input::placeholder,
+.styled-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+.styled-form input:hover,
+.styled-form textarea:hover,
+.styled-form select:hover {
+    border-color: #cbd5e1;
+}
+
+/* Select Dropdown */
+.styled-form select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 14px center;
+    background-repeat: no-repeat;
+    background-size: 20px;
+    padding-right: 45px;
+}
+
+.styled-form select option {
+    padding: 12px;
+    color: #334155;
+    background: #fff;
+}
+
+/* Textarea */
+.styled-form textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Date Input */
+.styled-form input[type="date"] {
+    cursor: pointer;
+}
+
+.styled-form input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.5);
+    opacity: 0.6;
+    transition: all 0.2s;
+}
+
+.styled-form input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    filter: invert(0.3);
+    opacity: 1;
+}
+
+/* Form Section Title */
+.styled-form .text-light {
+    background: linear-gradient(135deg, #049541 0%, #067a36 100%);
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 20px !important;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+/* Submit Button */
+.styled-form .btn {
+    flex: 1 1 100%;
+    text-align: center;
+}
+
+.styled-form button[type="submit"],
+.styled-form .btn button {
+    display: inline-block;
+    width: 100%;
+    max-width: 300px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #049541 0%, #067a36 100%);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(4, 149, 65, 0.3);
+}
+
+.styled-form button[type="submit"]:hover,
+.styled-form .btn button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(4, 149, 65, 0.4);
+    background: linear-gradient(135deg, #067a36 0%, #056330 100%);
+}
+
+.styled-form button[type="submit"]:active,
+.styled-form .btn button:active {
+    transform: translateY(0);
+}
+
+/* Form Wrap */
+.form-wrap {
+    position: relative;
+    background: linear-gradient(135deg, #1a4731 0%, #2d5a3d 100%);
+    padding: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.form-wrap .background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.form-wrap .form-overlay {
+    position: relative;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: 16px;
+}
+
+/* Validation States */
+.styled-form input.is-invalid,
+.styled-form textarea.is-invalid,
+.styled-form select.is-invalid {
+    border-color: #ef4444;
+}
+
+.styled-form input.is-invalid:focus,
+.styled-form textarea.is-invalid:focus,
+.styled-form select.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.styled-form .invalid-feedback {
+    display: block;
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Form Info Text */
+.form-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.form-info i {
+    color: #049541;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 20px;
+        border-radius: 12px;
+    }
+    
+    .styled-form .form-group.third-width,
+    .styled-form .form-group.half-width {
+        flex: 1 1 100%;
+    }
+    
+    .styled-form input,
+    .styled-form textarea,
+    .styled-form select {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    .form-wrap {
+        padding: 20px;
+        border-radius: 12px;
+    }
+    
+    .styled-form button[type="submit"] {
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 15px;
+    }
+    
+    .styled-form {
+        gap: 15px;
+    }
+    
+    .styled-form .text-light {
+        font-size: 14px;
+        padding: 10px 16px !important;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-container {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Contact Form Specific Styles */
+.contact-form {
+    padding: 30px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #049541;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(4, 149, 65, 0.1);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Quote Request Form */
+.quote-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.quote-section h3 {
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.quote-section form input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.quote-section form input:focus {
+    border-color: #049541;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(4, 149, 65, 0.1);
+}
+
+.quote-section form button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #049541 0%, #067a36 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quote-section form button:hover {
+    background: linear-gradient(135deg, #067a36 0%, #056330 100%);
+    transform: translateY(-1px);
+}
+
+/* Search Form */
+.search-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-form .form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-form button {
+    padding: 14px 28px;
+    background: #049541;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-form button:hover {
+    background: #067a36;
+}
+
+/* Newsletter Form */
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 14px;
+}
+
+.newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: #049541;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.newsletter-form button {
+    padding: 14px 24px;
+    background: #049541;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    background: #067a36;
+}
+
+@media (max-width: 576px) {
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form button {
+        width: 100%;
+    }
+}

@@ -19,6 +19,7 @@ class Package extends Model
         'duration_days',
         'description',
         'itinerary',
+        'day_by_day_itinerary',
         'image',
         'gallery',
         'difficulty_level',
@@ -29,10 +30,28 @@ class Package extends Model
         'meta_keywords',
         'active',
         'views',
+        // New fields
+        'tour_extensions',
+        'accommodation_options',
+        'accommodation_note',
+        'wildlife_highlights',
+        'trip_inclusions',
+        'trip_exclusions',
+        // Safari highlights
+        'what_to_expect',
+        'why_choose_this_safari',
     ];
 
     protected $casts = [
         'price' => 'decimal:2',
+        'day_by_day_itinerary' => 'array',
+        'tour_extensions' => 'array',
+        'accommodation_options' => 'array',
+        'wildlife_highlights' => 'array',
+        'trip_inclusions' => 'array',
+        'trip_exclusions' => 'array',
+        'what_to_expect' => 'array',
+        'why_choose_this_safari' => 'array',
     ];
 
     /**
@@ -109,5 +128,16 @@ class Package extends Model
     public function getGalleryArray()
     {
         return $this->gallery ? json_decode($this->gallery, true) : [];
+    }
+
+    public function getImageUrlAttribute()
+    {
+        if ($this->image) {
+            if (str_starts_with($this->image, 'http')) {
+                return $this->image;
+            }
+            return asset('storage/' . $this->image);
+        }
+        return asset('images/Destinations/serengeti-dest.jpeg');
     }
 }
